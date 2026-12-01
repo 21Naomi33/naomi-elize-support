@@ -114,7 +114,14 @@
         text-decoration: none;
         border: 1px solid var(--accent);
         transition: background 0.15s ease, transform 0.15s ease;
+        cursor: pointer;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: rgba(23, 69, 47, 0.18);
       }
+      /* Hero calls to action sit above every decorative layer, so a tap
+         always lands on the button itself — never on artwork over it. */
+      .hero-actions { position: relative; z-index: 5; }
+      .hero-actions .btn { position: relative; z-index: 5; pointer-events: auto; }
       .btn:hover { background: var(--accent-strong); border-color: var(--accent-strong); }
       .btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
       .btn-ghost {
@@ -3343,11 +3350,11 @@
             <span class="swirl-line"></span>
           </div>
           <div class="hero-actions">
-            <a class="btn" href="#free-audit">Get my free business evaluation</a>
-            <a class="btn btn-ghost" href="#packages">See packages &amp; deals</a>
-            <a class="btn btn-ghost" href="#email-signup">Get updates, coupons &amp; deals</a>
-            <a class="btn btn-ghost" href="#my-account">My Account — membership &amp; upgrades</a>
-            <a class="btn btn-ghost" href="#your-photos">Add your own photos to your website</a>
+            <a class="btn" href="#free-audit" data-hero-tab="audit">Get my free business evaluation</a>
+            <a class="btn btn-ghost" href="#packages" data-hero-tab="packages">See packages &amp; deals</a>
+            <a class="btn btn-ghost" href="#email-signup" data-hero-scroll="email-signup">Get updates, coupons &amp; deals</a>
+            <a class="btn btn-ghost" href="#my-account" data-hero-tab="account">My Account — membership &amp; upgrades</a>
+            <a class="btn btn-ghost" href="#your-photos" data-hero-tab="photos">Add your own photos to your website</a>
           </div>
           <p class="hero-note">Start free: the Free Evaluation tab gets you a written evaluation of your website and online setup at no cost — no obligation. <a href="#difference">See the difference: on your own vs. with me &darr;</a> &middot; <a href="#compare">Compare my prices to typical prices elsewhere &rarr;</a></p>
           <div class="live-banner" role="note" aria-label="Your website goes live and published after purchase">
@@ -8698,6 +8705,77 @@
           var name = panelNameFor(target);
           if (name) { e.preventDefault(); activate(name); }
         });
+      })();
+    </script>
+    <script>
+      // Hero calls to action — wired directly to each button, in the capture
+      // phase, so a tap on a phone always lands: nothing else on the page
+      // (popups, sticky bars, delegated handlers) can swallow it first.
+      // Four buttons open their tab panel (their sections live inside hidden
+      // tab panels, so a plain anchor jump goes nowhere); the email-list
+      // button scrolls to the always-visible signup band under the hero.
+      (function () {
+        var anchors = { audit: 'free-audit', packages: 'packages', account: 'my-account', photos: 'your-photos' };
+        var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        function closeLayers() {
+          var layers = ['dealOverlay', 'signupOverlay', 'salesPop', 'chatPanel', 'cartDrawer', 'cartOverlay'];
+          for (var i = 0; i < layers.length; i++) {
+            var el = document.getElementById(layers[i]);
+            if (el) el.hidden = true;
+          }
+          document.body.classList.remove('deal-open');
+          document.body.classList.remove('signup-open');
+        }
+        function scrollToEl(el) {
+          if (!el) return;
+          var bar = document.getElementById('dealBar');
+          var offset = (bar && !bar.hidden) ? bar.offsetHeight + 10 : 10;
+          var top = el.getBoundingClientRect().top + (window.pageYOffset || 0) - offset;
+          if (top < 0) top = 0;
+          window.scrollTo({ top: top, behavior: reduceMotion ? 'auto' : 'smooth' });
+        }
+        function openTab(name) {
+          var panels = document.querySelectorAll('.tab-panel');
+          var found = false;
+          for (var i = 0; i < panels.length; i++) {
+            if (panels[i].getAttribute('data-panel') === name) found = true;
+          }
+          if (!found) return false;
+          for (var j = 0; j < panels.length; j++) {
+            panels[j].hidden = panels[j].getAttribute('data-panel') !== name;
+          }
+          var buttons = document.querySelectorAll('.tab-btn');
+          for (var k = 0; k < buttons.length; k++) {
+            var on = buttons[k].getAttribute('data-tab') === name;
+            buttons[k].classList.toggle('active', on);
+            buttons[k].setAttribute('aria-selected', on ? 'true' : 'false');
+          }
+          return true;
+        }
+        function wire(link) {
+          link.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            closeLayers();
+            var tab = link.getAttribute('data-hero-tab');
+            var target = null;
+            if (tab) {
+              if (!openTab(tab)) return;
+              target = document.getElementById(anchors[tab] || '');
+              if (window.history && history.replaceState) {
+                try { history.replaceState(null, '', '#' + (anchors[tab] || tab)); } catch (err) {}
+              }
+            } else {
+              target = document.getElementById(link.getAttribute('data-hero-scroll') || '');
+              if (window.history && history.replaceState && target) {
+                try { history.replaceState(null, '', '#' + target.id); } catch (err) {}
+              }
+            }
+            if (target) scrollToEl(target);
+          }, true);
+        }
+        var links = document.querySelectorAll('.hero-actions a[data-hero-tab], .hero-actions a[data-hero-scroll]');
+        for (var n = 0; n < links.length; n++) wire(links[n]);
       })();
     </script>
   </body>
