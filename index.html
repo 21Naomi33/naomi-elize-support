@@ -151,6 +151,24 @@
         font-size: 0.92rem;
         color: var(--ink-faint);
       }
+      .hero-text-line {
+        margin-top: 14px;
+        background: var(--accent-soft);
+        border: 1px solid var(--accent);
+        border-radius: 10px;
+        padding: 13px 16px;
+        font-size: 1rem;
+        line-height: 1.55;
+        color: var(--ink-soft);
+        max-width: 62ch;
+      }
+      .hero-text-line strong { color: var(--ink); }
+      .hero-text-line a {
+        font-weight: 800;
+        color: var(--accent-strong);
+        text-underline-offset: 3px;
+        white-space: nowrap;
+      }
       .live-banner {
         margin-top: 18px;
         background: var(--accent-soft);
@@ -1226,6 +1244,8 @@
       .contact-band .btn:hover { background: var(--bg-soft); }
       .contact-band .email-line { margin-top: 18px; font-size: 0.98rem; }
       .contact-band .email-line a { color: #fff; font-weight: 600; text-underline-offset: 3px; }
+      .contact-band .text-line { margin-top: 18px; font-size: 1.05rem; font-weight: 600; }
+      .contact-band .text-line a { color: #fff; font-weight: 800; text-underline-offset: 3px; white-space: nowrap; }
 
       /* Email signup — updates, coupons & deals */
       .signup-section { background: var(--bg-soft); padding: 36px 0 40px; }
@@ -3021,6 +3041,7 @@
         .contact-band .btn { background: #ffffff; color: var(--accent-strong); border-color: #ffffff; }
         .contact-band .btn:hover { background: var(--bg-soft); }
         .contact-band .email-line a { color: #ffffff; }
+        .contact-band .text-line a { color: #ffffff; }
         .deal-save-pill { background: var(--gold); color: #ffffff; border-color: var(--gold); }
         .garland-band { background: linear-gradient(180deg, #1d5c36, #0d3520); }
         .line-6 { stroke: #5f8f74; }
@@ -3357,6 +3378,7 @@
             <a class="btn btn-ghost" href="#your-photos" data-hero-tab="photos">Add your own photos to your website</a>
           </div>
           <p class="hero-note">Start free: the Free Evaluation tab gets you a written evaluation of your website and online setup at no cost — no obligation. <a href="#difference">See the difference: on your own vs. with me &darr;</a> &middot; <a href="#compare">Compare my prices to typical prices elsewhere &rarr;</a></p>
+          <p class="hero-text-line"><strong>Text contact:</strong> Have information to share or questions to ask? <a href="sms:+14047179551">Text me at (404) 717-9551</a> — tap the number to start a text. You can call the same number, too.</p>
           <div class="live-banner" role="note" aria-label="Your website goes live and published after purchase">
             <p class="live-banner-title"><span class="live-dot" aria-hidden="true"></span> Live &amp; Published — after purchase</p>
             <p>When you buy a website here, <strong>your website goes live and published</strong> — <strong>your web link will be live after purchase</strong>, ready to share with customers, add to your cards, flyers, and socials, and start getting found and booked. Previews stay watermarked until purchase; once your purchase is confirmed, the watermark comes off and your live link is published.</p>
@@ -3521,6 +3543,7 @@
             <li><button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="contact">Contact</button></li>
           </ul>
           <p class="tab-rail-foot">Questions? <a href="mailto:naomielize8@gmail.com">Email me</a></p>
+          <p class="tab-rail-foot">Text contact: <a href="sms:+14047179551">Text (404) 717-9551</a> with your information or questions</p>
         </nav>
         <div class="tab-panels">
 
@@ -5930,6 +5953,7 @@
             <h2 id="contact-heading">Not sure where to start? Start free.</h2>
             <p>Claim your free business evaluation — I&rsquo;ll show you in writing where your website and setup are cracking, then walk you through a matched offer on a short call. Or email me directly about social media only, a full website, or the bundle.</p>
             <a class="btn" href="#free-audit">Get my free business evaluation</a>
+            <p class="text-line">Text contact: <a href="sms:+14047179551">Text (404) 717-9551</a> — text this number if you have information or questions. Prefer to talk? <a href="tel:+14047179551">Call the same number</a>.</p>
             <p class="email-line">Or write directly: <a href="mailto:naomielize8@gmail.com">naomielize8@gmail.com</a></p>
             <p class="email-line">Want coupons &amp; deals by email? <a href="#email-signup">Sign up for updates, coupons &amp; deals &rarr;</a></p>
             <p class="email-line">Already a customer — or ready to be one? <a href="#my-account">Open My Account to set up your membership, upgrades &amp; preferences &rarr;</a></p>
@@ -6076,6 +6100,7 @@
         <p><a href="#sample-websites">See sample website layouts</a></p>
         <p><a href="#email-signup">Sign up with your email for updates, coupons &amp; deals</a></p>
         <p>Contact by email: <a href="mailto:naomielize8@gmail.com">naomielize8@gmail.com</a></p>
+        <p>Text contact: <a href="sms:+14047179551">Text (404) 717-9551</a> if you have information or questions</p>
       </div>
     </footer>
     <script>
@@ -8277,8 +8302,8 @@
           if (/(book|start|begin|sign up|pay|buy)/.test(t)) {
             return 'Easy — finish telling me what you need here, then tap \u201CSend this chat to Naomi.\u201D She\u2019ll confirm your exact service, total, and start date by email before anything begins — no work starts until you approve it.';
           }
-          if (/(human|person|naomi|call|phone|talk)/.test(t)) {
-            return 'Naomi reads every chat that gets sent. Tap \u201CSend this chat to Naomi\u201D below and your messages and details open in your email, ready to send — she\u2019ll reply to you directly.';
+          if (/(human|person|naomi|call|phone|talk|text)/.test(t)) {
+            return 'You can text Naomi directly at (404) 717-9551 — text that number if you have information or questions. Or tap \u201CSend this chat to Naomi\u201D below and your messages and details open in your email, ready to send — she\u2019ll reply to you directly.';
           }
           if (/(hi|hello|hey)/.test(t) && t.length < 14) {
             return 'Hello! Happy to help — ask me about prices, websites, social media, monthly plans, or the free evaluation.';
