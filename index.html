@@ -9187,6 +9187,18 @@
         skipBtn.addEventListener('click', dismissCurrent);
         closeBtn.addEventListener('click', dismissCurrent);
         if (finalClose) finalClose.addEventListener('click', closePop);
+        // Claim button: the mailto is rebuilt at tap time — the visitor's
+        // answers (and any picks in their total) filled into the body —
+        // and the tap drives the navigation itself, the same way this
+        // page's forms open the mail app. Left as a plain link, the tap
+        // was swallowed in some in-app browsers and the button looked
+        // dead even though the address was right.
+        claimEl.addEventListener('click', function (e) {
+          var href = buildClaimHref();
+          claimEl.setAttribute('href', href);
+          e.preventDefault();
+          window.location.href = href;
+        });
         launcher.addEventListener('click', function () {
           if (answeredCount() > 0) { showFinal(); return; }
           // First tap starts the questions on demand — they no longer
