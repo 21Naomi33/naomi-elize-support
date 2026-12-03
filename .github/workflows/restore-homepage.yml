@@ -1,0 +1,17 @@
+name: Restore homepage
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename homepage file
+        run: |
+          git mv naomi-elizee-administrative-digital-support.html index.html
+          git config user.name "21Naomi33"
+          git config user.email "21Naomi33@users.noreply.github.com"
+          git commit -m "Restore homepage index"
+          git push
