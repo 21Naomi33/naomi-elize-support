@@ -3300,6 +3300,47 @@
         padding: 12px; border-bottom: 1px dashed var(--accent);
       }
       @media (max-width: 560px) { .other-visual { height: 102px; } }
+
+      /* Email hand-off fallback — appears only when a tap on an email
+         button or a form's send button did not actually open an email
+         app (no default mail app set up, or an in-app browser blocked
+         the hand-off), so the tap never looks dead. */
+      .mail-fallback {
+        position: fixed; inset: 0; z-index: 95;
+        display: flex; align-items: center; justify-content: center; padding: 18px;
+      }
+      .mail-fallback[hidden] { display: none !important; }
+      .mail-fallback-backdrop { position: absolute; inset: 0; background: rgba(18, 28, 23, 0.64); }
+      .mail-fallback-card {
+        position: relative; width: 100%; max-width: 460px;
+        max-height: calc(100dvh - 84px); overflow-y: auto;
+        background: var(--bg); border: 2px solid var(--accent); border-top: 5px solid var(--gold);
+        border-radius: 16px; box-shadow: 0 24px 70px rgba(0,0,0,0.32), 0 4px 16px rgba(0,0,0,0.18);
+        padding: 20px 20px 18px;
+        animation: dealIn 0.3s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+      }
+      .mail-fallback-card h2 { font-size: clamp(1.28rem, 4.6vw, 1.5rem); line-height: 1.2; margin: 2px 36px 8px 0; }
+      .mail-fallback-card p { line-height: 1.55; margin: 0 0 12px; }
+      .mail-fallback-x {
+        position: absolute; top: 10px; right: 10px;
+        width: 40px; height: 40px; border-radius: 999px;
+        border: 1px solid var(--line, #d8ddd9); background: var(--bg);
+        font-size: 1.25rem; line-height: 1; cursor: pointer; color: var(--ink);
+      }
+      .mail-fallback-open { width: 100%; margin-top: 4px; }
+      .mail-fallback-copy { width: 100%; margin-top: 10px; }
+      .mail-fallback-note { min-height: 1.2em; font-size: 0.92rem; color: var(--accent-strong); margin-top: 10px !important; }
+      .mail-fallback-later {
+        display: block; margin: 8px auto 0; padding: 10px 14px;
+        background: none; border: none; font: inherit; font-weight: 600;
+        color: var(--ink); cursor: pointer; text-decoration: underline;
+      }
+      body.mail-fallback-open { overflow: hidden; }
+      @media (max-width: 520px) {
+        .mail-fallback { padding: 12px; align-items: flex-end; }
+        .mail-fallback-card { border-radius: 16px; max-height: calc(100dvh - 110px); padding: 18px 16px 16px; }
+      }
+      @media (prefers-reduced-motion: reduce) { .mail-fallback-card { animation: none; } }
     </style>
   </head>
   <body>
@@ -3634,11 +3675,14 @@
       <div class="wrap menu-bar-in">
         <button type="button" data-open-tab="deal">$125 Website Deal</button>
         <button type="button" data-open-tab="prices">Prices</button>
-        <button type="button" data-open-tab="print">Flyers, Signs &amp; Shirts</button>
+        <a href="#services">Services</a>
+        <button type="button" data-open-tab="gallery">Photos/Quote</button>
+        <button type="button" data-open-tab="print">Print Shop</button>
+        <button type="button" data-open-tab="tiers">Deals</button>
         <button type="button" data-open-tab="examples">Sample Websites</button>
-        <button type="button" data-open-tab="gallery">Photos by Trade</button>
         <button type="button" data-open-tab="audit">Free Evaluation</button>
         <button type="button" data-open-tab="how">How It Works</button>
+        <a href="#customer-reviews">Reviews</a>
         <button type="button" data-open-tab="contact">Contact</button>
         <a class="menu-text" href="sms:+14047179551">Text (404) 717-9551</a>
       </div>
@@ -9465,8 +9509,12 @@
             }
             if (c.priceEl) c.priceEl.setAttribute('aria-pressed', inCart ? 'true' : 'false');
           }
-          bar.hidden = count === 0;
-          document.body.classList.toggle('cart-has-items', count > 0);
+          /* The sticky bottom cart bar stays hidden — it should not
+             appear or stay on screen after adding to the total. Picks
+             still add up in the "Your total" section at the end of
+             the page, and the Add buttons still show "In your total". */
+          bar.hidden = true;
+          document.body.classList.remove('cart-has-items');
           if (barCount) barCount.textContent = count + (count === 1 ? ' pick' : ' picks');
           if (barTotal) barTotal.textContent = fmt(total);
           if (drawerTotal) drawerTotal.textContent = fmt(total);
@@ -10561,6 +10609,235 @@
           // Switching panels reflows the page; re-aim once the layout
           // settles so the scroll lands on the form itself.
           window.setTimeout(scrollNow, 400);
+        }, true);
+      })();
+    </script>
+    <!-- Email hand-off fallback sheet — hidden unless an email tap did not open an email app -->
+    <div class="mail-fallback" id="mailFallback" hidden role="dialog" aria-modal="true" aria-labelledby="mailFallbackTitle">
+      <div class="mail-fallback-backdrop" data-mail-close></div>
+      <div class="mail-fallback-card">
+        <button class="mail-fallback-x" type="button" data-mail-close aria-label="Close">&times;</button>
+        <h2 id="mailFallbackTitle">Your email should be opening</h2>
+        <p id="mailFallbackText">Your email app should have opened with everything filled in and addressed to <strong>homewardpropertysolutions@gmail.com</strong> — all you have to do there is press send. If nothing opened on your phone, use one of these instead:</p>
+        <a class="btn mail-fallback-open" id="mailFallbackOpen" href="mailto:homewardpropertysolutions@gmail.com">Open my email app</a>
+        <button class="btn btn-ghost mail-fallback-copy" id="mailFallbackCopy" type="button">Copy my message</button>
+        <p class="mail-fallback-note" id="mailFallbackNote" aria-live="polite"></p>
+        <button class="mail-fallback-later" type="button" data-mail-close>Not now — keep looking around</button>
+      </div>
+    </div>
+    <script>
+      // Email hand-off fallback — every email button and form send on this
+      // page works by opening the visitor's email app (a mailto hand-off).
+      // On phones with no default mail app set up, and in some in-app
+      // browsers, that hand-off silently does nothing and the button looks
+      // dead. This watches each email tap: if the page never loses focus
+      // or visibility (the sign an email app actually opened), a fallback
+      // sheet appears with a fresh open-my-email button and a copyable
+      // version of the message — for a form, everything the visitor
+      // just typed — so every tap visibly works.
+      (function () {
+        var sheet = document.getElementById('mailFallback');
+        if (!sheet) return;
+        var openBtn = document.getElementById('mailFallbackOpen');
+        var copyBtn = document.getElementById('mailFallbackCopy');
+        var note = document.getElementById('mailFallbackNote');
+        var ADDRESS = 'homewardpropertysolutions@gmail.com';
+        var timer = null;
+        var pendingAnchor = null;
+        var pendingForm = null;
+        var copyText = ADDRESS;
+        var copyMode = 'address';
+        var lastFocus = null;
+
+        function cancel() {
+          if (timer) { clearTimeout(timer); timer = null; }
+        }
+        // An email app opening takes the page out of view or out of focus —
+        // either sign cancels the fallback.
+        document.addEventListener('visibilitychange', function () {
+          if (document.visibilityState === 'hidden') cancel();
+        });
+        window.addEventListener('blur', cancel);
+        window.addEventListener('pagehide', cancel);
+
+        function parseMailto(href) {
+          var out = { to: ADDRESS, subject: '', body: '' };
+          if (!href || href.indexOf('mailto:') !== 0) return out;
+          var rest = href.slice(7);
+          var q = rest.indexOf('?');
+          var addr = q === -1 ? rest : rest.slice(0, q);
+          try { out.to = decodeURIComponent(addr) || ADDRESS; } catch (e) { out.to = addr || ADDRESS; }
+          if (q !== -1) {
+            var pairs = rest.slice(q + 1).split('&');
+            for (var i = 0; i < pairs.length; i++) {
+              var kv = pairs[i].split('=');
+              var key = kv[0] || '';
+              var val = kv.slice(1).join('=') || '';
+              try { val = decodeURIComponent(val.replace(/\+/g, ' ')); } catch (e) {}
+              if (key === 'subject') out.subject = val;
+              else if (key === 'body') out.body = val;
+            }
+          }
+          return out;
+        }
+
+        // Build a copyable version of everything the visitor just typed
+        // into a form — each field's label with their answer — so if the
+        // email app never opened, they can paste their info into any
+        // email app instead of typing it all again.
+        function formCopyText(form) {
+          var lines = ['To: ' + ADDRESS, ''];
+          var els = form.querySelectorAll('input, textarea, select');
+          for (var i = 0; i < els.length; i++) {
+            var el = els[i];
+            var type = (el.type || '').toLowerCase();
+            if (type === 'submit' || type === 'button' || type === 'hidden') continue;
+            var val = '';
+            if (type === 'file') {
+              if (el.files && el.files.length) {
+                var names = [];
+                for (var fi = 0; fi < el.files.length; fi++) names.push(el.files[fi].name);
+                val = names.join(', ');
+              }
+            } else if (el.tagName === 'SELECT') {
+              var opt = el.options[el.selectedIndex];
+              val = opt ? opt.textContent.replace(/\s+/g, ' ').trim() : el.value;
+            } else if (type === 'checkbox' || type === 'radio') {
+              if (!el.checked) continue;
+              val = el.value && el.value !== 'on' ? el.value : 'Yes';
+            } else {
+              val = (el.value || '').trim();
+            }
+            if (!val) continue;
+            var label = '';
+            if (el.id) {
+              var lab = form.querySelector('label[for="' + el.id + '"]');
+              if (lab) label = lab.textContent.replace(/\s+/g, ' ').trim();
+            }
+            if (!label && el.closest) {
+              var wrap = el.closest('label');
+              if (wrap) label = wrap.textContent.replace(/\s+/g, ' ').trim();
+            }
+            if (!label) label = el.getAttribute('aria-label') || el.getAttribute('placeholder') || el.name || el.id || 'Answer';
+            if (label.length > 80) label = label.slice(0, 80);
+            lines.push(label + ': ' + val);
+          }
+          return lines.length > 2 ? lines.join('\n') : '';
+        }
+
+        function show(href, form) {
+          lastFocus = document.activeElement;
+          if (href) {
+            var m = parseMailto(href);
+            openBtn.setAttribute('href', href);
+            openBtn.textContent = 'Open my email app';
+            copyBtn.textContent = 'Copy my message';
+            copyMode = 'message';
+            copyText = 'To: ' + m.to + (m.subject ? '\nSubject: ' + m.subject : '') + (m.body ? '\n\n' + m.body : '');
+          } else if (form) {
+            // A form send: the composed email lives in the visitor's
+            // email app, so the copy button carries everything they
+            // typed into the form instead.
+            openBtn.setAttribute('href', 'mailto:' + ADDRESS);
+            openBtn.textContent = 'Open my email app';
+            var ft = formCopyText(form);
+            if (ft) {
+              copyBtn.textContent = 'Copy my info';
+              copyMode = 'info';
+              copyText = ft;
+            } else {
+              copyBtn.textContent = 'Copy the email address';
+              copyMode = 'address';
+              copyText = ADDRESS;
+            }
+          }
+          note.textContent = '';
+          sheet.hidden = false;
+          document.body.classList.add('mail-fallback-open');
+          var x = sheet.querySelector('.mail-fallback-x');
+          if (x) { try { x.focus({ preventScroll: true }); } catch (e) {} }
+        }
+        function hide() {
+          if (sheet.hidden) return;
+          sheet.hidden = true;
+          document.body.classList.remove('mail-fallback-open');
+          if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+        }
+        sheet.addEventListener('click', function (e) {
+          if (e.target.closest && e.target.closest('[data-mail-close]')) hide();
+        });
+        document.addEventListener('keydown', function (e) {
+          if ((e.key === 'Escape' || e.key === 'Esc') && !sheet.hidden) hide();
+        });
+        openBtn.addEventListener('click', function () { hide(); });
+        copyBtn.addEventListener('click', function () {
+          function done() {
+            note.textContent = copyMode === 'address'
+              ? 'Copied — paste the address into Gmail or any email app and write to us there.'
+              : 'Copied — paste it into Gmail or any email app, address it to ' + ADDRESS + ', and press send.';
+          }
+          function fallbackCopy() {
+            var ta = document.createElement('textarea');
+            ta.value = copyText;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); done(); }
+            catch (e) { note.textContent = 'Copy this address: ' + ADDRESS; }
+            document.body.removeChild(ta);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(copyText).then(done, fallbackCopy);
+          } else {
+            fallbackCopy();
+          }
+        });
+
+        function arm(anchor, form) {
+          cancel();
+          pendingAnchor = anchor || null;
+          pendingForm = form || null;
+          timer = setTimeout(function () {
+            timer = null;
+            if (document.visibilityState === 'hidden') return;
+            if (pendingAnchor) {
+              show(pendingAnchor.getAttribute('href'));
+            } else if (pendingForm) {
+              // Only show for a form whose handler actually went ahead and
+              // opened the email app — its status line starts with
+              // "Opening your email app". A validation message ("Please
+              // fill in…") means no hand-off was attempted: stay out of
+              // the way.
+              var scope = pendingForm.parentElement || pendingForm;
+              var els = scope.querySelectorAll('[id*="tatus"], [class*="status"]');
+              var attempted = false;
+              for (var i = 0; i < els.length; i++) {
+                if (/^\s*Opening your email app/.test(els[i].textContent || '')) { attempted = true; break; }
+              }
+              if (attempted) show(null, pendingForm);
+            }
+            pendingAnchor = null;
+            pendingForm = null;
+          }, 1000);
+        }
+
+        // Email links (Claim buttons, package buttons, plain mailto CTAs).
+        document.addEventListener('click', function (e) {
+          if (!e.target.closest) return;
+          var a = e.target.closest('a[href^="mailto:"]');
+          if (!a || sheet.contains(a)) return;
+          arm(a, null);
+        }, true);
+
+        // The site's email forms (their sends open the email app).
+        var MAIL_FORMS = ['quoteForm', 'photoQuoteForm', 'photosForm', 'styleForm', 'estForm', 'custForm', 'printForm', 'urgentForm', 'callForm', 'auditForm', 'accountForm'];
+        document.addEventListener('submit', function (e) {
+          var f = e.target;
+          if (!f || !f.id) return;
+          if (MAIL_FORMS.indexOf(f.id) === -1 && !(f.classList && f.classList.contains('signup-form'))) return;
+          arm(null, f);
         }, true);
       })();
     </script>
