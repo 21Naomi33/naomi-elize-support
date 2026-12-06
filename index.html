@@ -42,7 +42,7 @@
       }
 
       * { box-sizing: border-box; }
-      html { scroll-behavior: smooth; }
+      html { scroll-behavior: smooth; scroll-padding-bottom: 176px; }
       body {
         margin: 0;
         background: var(--bg);
@@ -1441,7 +1441,7 @@
         .account-grid { grid-template-columns: 1fr; }
       }
 
-      /* Email signup pop-up — for customers, appears after the $125 deal pop-up is closed */
+      /* Email signup pop-up — for customers */
       .signup-overlay {
         position: fixed; inset: 0; z-index: 62;
         display: flex; align-items: center; justify-content: center; padding: 18px;
@@ -1482,7 +1482,7 @@
       }
       @media (prefers-reduced-motion: reduce) { .signup-pop-card { animation: none; } }
 
-      /* ---------- $125 New Year's deal popup ---------- */
+      /* ---------- Deal popup & panel ---------- */
       .deal-overlay {
         position: fixed;
         inset: 0;
@@ -1785,7 +1785,7 @@
            or six lines there and makes the bar at the top of the page
            needlessly tall. The title, SALE badge, and See the deal
            button carry the offer on small screens; the full terms are
-           one tap away in the pop-up and in the $125 Deal tab. */
+           one tap away in the pop-up and in the One-Page Website tab. */
         .deal-sticky-text .deal-sticky-sub { display: none; }
         .deal-sticky-actions { margin-left: 0; width: 100%; }
         .deal-sticky-btn { flex: 1 1 auto; }
@@ -2049,10 +2049,10 @@
       .sales-final-note { margin-top: 12px; font-size: 0.84rem; line-height: 1.5; color: var(--ink-faint); text-align: center; }
       @media (max-width: 520px) {
         .sales-pop { right: 16px; left: 16px; bottom: 12px; width: auto; padding: 14px 14px 12px; }
-        /* Full-width at the bottom on phones — raised above the chat
-           pill (bottom: 12px, about 48px tall) so the two never overlap
-           and both stay fully visible and separately tappable. */
-        .sales-launcher { right: 12px; bottom: 76px; left: 12px; justify-content: center; }
+        /* Compact pill in the bottom-right corner on phones — the same
+           row as the chat pill (bottom-left), so the pair never spans the
+           screen or covers the tab rail and add buttons above them. */
+        .sales-launcher { right: 12px; bottom: 12px; left: auto; justify-content: center; }
         .sales-timer { left: 12px; bottom: 74px; }
       }
       @media (prefers-reduced-motion: reduce) {
@@ -2530,8 +2530,8 @@
         .tab-rail {
           position: sticky;
           top: 8px;
-          max-height: calc(100vh - 88px);
-          max-height: calc(100dvh - 88px);
+          max-height: calc(100vh - 196px);
+          max-height: calc(100dvh - 196px);
           flex: 0 0 114px;
           width: 114px;
           border-radius: 8px;
@@ -2635,7 +2635,7 @@
       body.cart-has-items .sales-pop { bottom: 92px; }
       @media (max-width: 520px) {
         body.cart-has-items { padding-bottom: 128px; }
-        body.cart-has-items .sales-launcher { bottom: 206px; left: 12px; right: 12px; }
+        body.cart-has-items .sales-launcher { bottom: 206px; left: auto; right: 12px; }
         body.cart-has-items .sales-pop { bottom: 138px; }
         .cart-bar-actions { width: 100%; margin-left: 0; }
         .cart-bar-btn { flex: 1 1 auto; }
@@ -2740,7 +2740,7 @@
       .total-actions { display: grid; gap: 10px; margin-top: 18px; }
       .total-actions .btn { width: 100%; min-height: 52px; font-size: 1.02rem; }
       .total-note { margin-top: 12px; font-size: 0.88rem; line-height: 1.55; color: var(--ink-faint); text-align: center; }
-      /* End-of-page $125 choice — offered by the total, added only if tapped */
+      /* End-of-page deal choice — offered by the total, added only if tapped */
       .end-deal-choice {
         margin-top: 18px;
         background: var(--bg-soft);
@@ -3173,6 +3173,11 @@
         display: flex; flex-wrap: wrap; gap: 7px; align-items: center;
         padding-top: 9px; padding-bottom: 9px;
       }
+      /* Fill the bar: every item grows to share its row evenly, so no
+         row ends with an empty gap on the right. */
+      .menu-bar-in > a, .menu-bar-in > button {
+        flex: 1 1 auto; justify-content: center; text-align: center; white-space: nowrap;
+      }
       .menu-bar button, .menu-bar a {
         appearance: none; font: inherit; cursor: pointer;
         background: transparent; color: #ffffff;
@@ -3437,7 +3442,7 @@
         </symbol>
       </defs>
     </svg>
-    <!-- Email signup pop-up — for customers: appears every two minutes, starting after the $125 deal pop-up is closed, until they sign up -->
+    <!-- Email signup pop-up — for customers -->
     <div class="signup-overlay" id="signupOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="signupPopTitle" aria-describedby="signupPopDesc">
       <div class="signup-backdrop" data-signup-close aria-hidden="true"></div>
       <div class="signup-pop-card">
@@ -3477,47 +3482,6 @@
           <p class="signup-success" hidden><strong>You&rsquo;re almost in!</strong> Your email app should have opened — just press send and you&rsquo;ll be on the list for updates, coupons, and deals.</p>
         </form>
         <button class="signup-pop-later" type="button" data-signup-close>Not now — continue to site</button>
-      </div>
-    </div>
-
-    <!-- $125 New Year's deal popup — opens only when a visitor taps "See the deal" on the deal bar below, so it never covers the page or its photos on its own -->
-    <div class="deal-overlay" id="dealOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="dealTitle" aria-describedby="dealDesc">
-      <div class="deal-backdrop" data-deal-close aria-hidden="true"></div>
-      <div class="deal-card">
-        <div class="garland garland-band" aria-hidden="true"><svg viewBox="0 0 960 52" preserveAspectRatio="none" focusable="false"><use href="#festive-garland"></use></svg></div>
-        <svg class="bow-decor bow-tl" viewBox="0 0 100 62" aria-hidden="true" focusable="false"><use href="#festive-bow"></use></svg>
-        <svg class="bow-decor bow-tr" viewBox="0 0 100 62" aria-hidden="true" focusable="false"><use href="#festive-bow"></use></svg>
-        <div class="deal-top">
-          <span class="deal-eyebrow">Limited Edition &bull; One-Time Deal</span>
-          <button class="deal-close" type="button" data-deal-close aria-label="Close deal popup">&times;</button>
-          <h2 id="dealTitle">$125 website deal <span>— on sale now</span> <span class="sparkles" aria-hidden="true"><svg class="sparkle s-lg" viewBox="0 0 24 24" focusable="false"><use href="#festive-sparkle"></use></svg><svg class="sparkle d1" viewBox="0 0 24 24" focusable="false"><use href="#festive-sparkle"></use></svg><svg class="sparkle s-sm d2" viewBox="0 0 24 24" focusable="false"><use href="#festive-sparkle"></use></svg></span></h2>
-          <p class="deal-deadline">Limited spots — sale through New Year&rsquo;s, until January 1, 2027. Lock yours in before it ends.</p>
-        </div>
-        <div class="deal-body">
-          <div class="deal-price-row" aria-label="Sale price $125">
-            <span class="deal-price-now">$125</span>
-            
-            <span class="deal-save-pill">Sale through Jan 1, 2027</span>
-            <span class="sparkles" aria-hidden="true"><svg class="sparkle s-lg" viewBox="0 0 24 24" focusable="false"><use href="#festive-sparkle"></use></svg><svg class="sparkle d1" viewBox="0 0 24 24" focusable="false"><use href="#festive-sparkle"></use></svg><svg class="sparkle s-sm d2" viewBox="0 0 24 24" focusable="false"><use href="#festive-sparkle"></use></svg><svg viewBox="0 0 40 40" style="width:26px;height:26px;" focusable="false"><use href="#festive-ornament"></use></svg></span>
-          </div>
-          <p class="deal-lede" id="dealDesc"><strong>Limited spots: $125 one-page website through January 1, 2027.</strong> Includes up to three free audits a month for the three-month trial and minor updates (text, photos, hours, links) — up to 3 small changes a month for the first 3 months only — then the audits and minor updates end. There&rsquo;s no limit to how many photos you can add to the website. New pages, redesigns, and bigger changes are quoted separately.</p>
-          <div class="deal-compare">
-            <strong>Compare it:</strong> elsewhere, a one-page website alone typically runs <s>$1,200–$2,500</s> — before any monthly care. With me, this limited-spots deal is <strong>$125 total</strong> with up to three free audits a month for the three-month trial and capped minor updates included for the first 3 months only, then they end. <span class="deal-compare-save">That&rsquo;s $1,075–$2,375 less</span> than the typical site-only price.
-          </div>
-          <ul class="deal-includes">
-            <li><span><strong>One-page website</strong> — clean, professional, built for phones first, with who you are, what you do, and how to reach you</span></li>
-            <li><span><strong>Unlimited photos</strong> — there&rsquo;s no limit to how many photos you can add to your website</span></li>
-            <li><span><strong>Up to three free audits a month — three-month trial</strong> — I check your site and setup up to three times a month during the three-month trial, included in the $125, for cracks, broken links, and missed customers — then the audits end</span></li>
-            <li><span><strong>Minor updates included</strong> — text, photos, hours, and links, up to 3 small changes a month for the first 3 months only, then they end. New pages, redesigns, and bigger changes are quoted separately</span></li>
-            <li><span><strong>Live &amp; published after purchase</strong> — your website goes live and published, and your web link will be live after purchase, ready to share with customers</span></li>
-          </ul>
-          <div class="deal-actions">
-            <a class="btn" href="mailto:homewardpropertysolutions@gmail.com?subject=%24125%20New%20Year%27s%20Website%20Deal%20%E2%80%94%20I%20want%20to%20claim%20it&amp;body=Hello%2C%0A%0AI%20saw%20the%20%24125%20New%20Year%27s%20sale%20(with%20up%20to%20three%20free%20audits%20a%20month%20for%20the%20three-month%20trial%20and%20minor%20updates%20included%20for%20the%20first%203%20months%20only%2C%20then%20they%20end)%20and%20I%27d%20like%20to%20claim%20this%20deal%20before%20January%201%2C%202027.%0A%0AName%3A%0ABusiness%3A%0APhone%3A%0A%0AThank%20you!">Claim the $125 deal</a>
-            <a class="btn btn-ghost" href="#free-audit" data-deal-close-link>Get my free evaluation first</a>
-            <button class="deal-secondary" type="button" data-deal-close>Maybe later — continue to site</button>
-          </div>
-          <p class="deal-fine">Sale price $125 through New Year&rsquo;s (January 1, 2027). Includes up to three free audits a month for the three-month trial and minor updates (text, photos, hours, links) — up to 3 small changes a month for the first 3 months only — then the audits and minor updates end. There&rsquo;s no limit to how many photos you can add to the website. New pages, redesigns, and bigger changes are quoted separately. This promotion has limited inclusions and is not the full premium package. Exact start date and scope confirmed by email before anything begins.</p>
-        </div>
       </div>
     </div>
 
@@ -3566,24 +3530,6 @@
         <button class="photo-quote-later" type="button" data-photo-quote-close>Not now — keep looking around</button>
       </div>
     </div>
-
-    <!-- Persistent deal bar — shows ON TOP of the page after the popup is clicked off -->
-    <div class="deal-sticky" id="dealBar" hidden role="region" aria-label="$125 website deal">
-      <div class="deal-sticky-inner">
-        <svg class="bow-mini" viewBox="0 0 100 62" aria-hidden="true" focusable="false"><use href="#festive-bow"></use></svg>
-        <span class="deal-sticky-badge">SALE</span>
-        <svg class="sparkle" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#festive-sparkle"></use></svg>
-        <p class="deal-sticky-text">
-          <strong>$125 website deal — limited spots</strong>
-          <span class="deal-sticky-sub">Sale through New Year&rsquo;s — Jan 1, 2027 · Up to 3 free audits a month for the 3-month trial &amp; minor updates included for the first 3 months only, then they end</span>
-        </p>
-        <div class="deal-sticky-actions">
-          <button class="deal-sticky-btn" type="button" id="dealBarOpen">See the deal</button>
-          <button class="deal-sticky-close" type="button" id="dealBarClose" aria-label="Dismiss deal bar">&times;</button>
-        </div>
-      </div>
-    </div>
-
 
     <!-- Questionnaire — starts only when a visitor taps the "See my 10% off deal" button; finishing it unlocks the 10% off deal -->
     <button class="sales-launcher" id="salesLauncher" type="button" hidden>
@@ -3636,7 +3582,7 @@
         <p class="sales-sub" id="salesFinalText" style="margin-bottom:0;">Claim 10% off the total of the services you choose. Tap below and your email opens with your answers already filled in &mdash; I&rsquo;ll confirm your exact total with the 10% taken off before anything starts.</p>
         <a class="btn" id="salesClaim" href="mailto:homewardpropertysolutions@gmail.com?subject=10%25%20off%20%E2%80%94%20from%20the%20questions%20on%20your%20website">Claim my 10% off + free evaluation</a>
         <button class="deal-secondary" type="button" id="salesFinalClose">Not now &mdash; keep looking around</button>
-        <p class="sales-final-note">10% off applies to the total of your first services, confirmed by email before any work begins. It can be combined with the prices shown on this page, including the $125 deal and the monthly plan promotion through January 1, 2027.</p>
+        <p class="sales-final-note">10% off applies to the total of your first services, confirmed by email before any work begins. It can be combined with the prices shown on this page and the monthly plan promotion through January 1, 2027.</p>
       </div>
     </div>
 
@@ -3706,15 +3652,25 @@
     <nav class="menu-bar" aria-label="Main menu">
       <div class="wrap menu-bar-in">
         <a href="#vehicle-rentals">Vehicle Rentals</a>
-        <button type="button" data-open-tab="deal">$125 Website Deal</button>
+        <button type="button" data-open-tab="deal">One-Page Website</button>
         <button type="button" data-open-tab="prices">Prices</button>
+        <button type="button" data-open-tab="plans">Monthly Plans</button>
         <a href="#services">Services</a>
+        <button type="button" data-open-tab="social">Socials</button>
         <button type="button" data-open-tab="gallery">Photos/Quote</button>
         <button type="button" data-open-tab="print">Flyers, Signs &amp; Shirts</button>
         <button type="button" data-open-tab="tiers">Deals</button>
+        <button type="button" data-open-tab="packages">Full Website</button>
         <button type="button" data-open-tab="examples">Sample Websites</button>
+        <button type="button" data-open-tab="homeowner">Homeowner</button>
+        <button type="button" data-open-tab="urgent">Urgent Jobs</button>
         <button type="button" data-open-tab="audit">Free Evaluation</button>
         <button type="button" data-open-tab="how">How It Works</button>
+        <button type="button" data-open-tab="quote">Custom Quote</button>
+        <button type="button" data-open-tab="photos">Your Photos</button>
+        <button type="button" data-open-tab="estimator">Quick Quote</button>
+        <button type="button" data-open-tab="updates">Coupons &amp; Deals</button>
+        <button type="button" data-open-tab="account">My Account</button>
         <a href="#customer-reviews">Reviews</a>
         <button type="button" data-open-tab="contact">Contact</button>
       </div>
@@ -3728,7 +3684,7 @@
         <div class="wrap">
           <div class="hero-grid">
           <div class="hero-copy">
-          <p class="xmas-pill"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#festive-ornament"></use></svg>Merry Christmas <span class="xmas-sub">— holiday booking is open · $125 website deal through New Year&rsquo;s, Jan 1, 2027</span></p>
+          <p class="xmas-pill"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#festive-ornament"></use></svg>Merry Christmas <span class="xmas-sub">— holiday booking is open</span></p>
           <h1>Administrative <span class="amp">&amp;</span> Digital Support</h1>
           <p class="lede">
             Reliable behind-the-scenes help for all businesses and all people —
@@ -4085,7 +4041,7 @@
               <div class="signup-copy">
                 <span class="signup-eyebrow">Email list — free to join</span>
                 <h2 id="email-signup-heading">Sign up with your email for updates, coupons &amp; deals</h2>
-                <p>Join the list and get <strong>new deals, coupons, and price drops sent straight to your inbox</strong> — including limited-spots offers like the $125 website deal, monthly plan promotions, and seasonal specials, before they fill up.</p>
+                <p>Join the list and get <strong>new deals, coupons, and price drops sent straight to your inbox</strong> — monthly plan promotions and seasonal specials.</p>
                 <ul class="signup-perks">
                   <li><span><strong>Coupons &amp; deal alerts</strong> — be first to hear about sales and limited spots</span></li>
                   <li><span><strong>Updates</strong> — new services, new packages, and price changes</span></li>
@@ -4159,9 +4115,10 @@
                 <li><span><strong>You look professional and trustworthy</strong> — a clean website, clear services and prices, real photos, and reviews where customers can see them</span></li>
                 <li><span><strong>You get found</strong> — Google Business Profile set up, your site built to show up in search, and your social pages connected both ways</span></li>
                 <li><span><strong>You get booked</strong> — tap-to-call, tap-to-text, and booking or quote forms on the page, so a visitor can become a customer in one tap</span></li>
+                <li><span><strong>You don&rsquo;t lose missed calls</strong> — if a customer calls and you miss it, they automatically get a text with a path to request a quote, instead of moving on to the next business</span></li>
                 <li><span><strong>You stay active</strong> — posting 3–4 times a week and daily options for ads and audits, so your business never looks abandoned</span></li>
                 <li><span><strong>You get your time back</strong> — the updates, posting, and admin are handled for you, so you can focus on the work only you can do</span></li>
-                <li><span><strong>You save money</strong> — one affordable place for the whole setup instead of paying agency prices or stacking separate freelancers. Start with a single $50–$200 add-on, or the $125 one-page deal — no big package required</span></li>
+                <li><span><strong>You save money</strong> — one affordable place for the whole setup instead of paying agency prices or stacking separate freelancers. Start with a single $50–$200 add-on — no big package required</span></li>
               </ul>
               <p class="diff-foot">That&rsquo;s how a business puts itself in position to grow — more people finding you, more of them booking, and more repeat customers coming back.</p>
             </article>
@@ -4204,7 +4161,7 @@
           <ul class="tab-list" role="tablist" aria-label="Services and packages">
             <li class="tab-cat" role="presentation"><strong>Prices</strong></li>
             <li><button class="tab-btn active" type="button" role="tab" aria-selected="true" data-tab="prices">Prices</button></li>
-            <li><button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="deal">$125 Deal</button></li>
+            <li><button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="deal">One-Page Website</button></li>
             <li><button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="previews">Deal Previews</button></li>
             <li><button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="customize">Customize Package</button></li>
             <li><button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="compare">Compare</button></li>
@@ -4241,36 +4198,36 @@
         <div class="tab-panels">
 
       <div class="tab-panel" data-panel="deal" hidden>
-      <!-- $125 website deal — full details -->
+      <!-- One-page website deal — full details -->
       <section id="special-deal" aria-labelledby="deal-panel-heading">
         <div class="wrap">
           <div class="section-head">
             <span class="pkg-tag">Limited Edition &middot; One-Time Deal</span>
-            <h2 id="deal-panel-heading">The $125 one-page website deal — every detail</h2>
-            <p>Limited edition and separate from the package deals — this is its own one-time offer: one page, one flat $125 price, through New Year&rsquo;s, until January 1, 2027 only. Lock yours in before it ends.</p>
+            <h2 id="deal-panel-heading">The one-page website deal — every detail</h2>
+            <p>Limited edition and separate from the package deals — this is its own one-time offer: one page, one flat price, through New Year&rsquo;s, until January 1, 2027 only. Lock yours in before it ends.</p>
           </div>
-          <div class="deal-price-row" aria-label="Sale price $125">
+          <div class="deal-price-row" aria-label="Sale price">
             <span class="deal-price-now">$125</span>
             
             <span class="deal-save-pill">Sale through Jan 1, 2027</span>
           </div>
-          <p class="deal-lede"><strong>Limited spots: $125 one-page website through January 1, 2027.</strong> Includes up to three free audits a month for the three-month trial and minor updates (text, photos, hours, links) — up to 3 small changes a month for the first 3 months only — then the audits and minor updates end. There&rsquo;s no limit to how many photos you can add to the website. New pages, redesigns, and bigger changes are quoted separately.</p>
+          <p class="deal-lede"><strong>Limited spots: this one-page website is available through January 1, 2027.</strong> Includes up to three free audits a month for the three-month trial and minor updates (text, photos, hours, links) — up to 3 small changes a month for the first 3 months only — then the audits and minor updates end. There&rsquo;s no limit to how many photos you can add to the website. New pages, redesigns, and bigger changes are quoted separately.</p>
           <div class="deal-compare">
-            <strong>Compare it:</strong> elsewhere, a one-page website alone typically runs <s>$1,200–$2,500</s> — before any monthly care. With me, this limited-spots deal is <strong>$125 total</strong> with up to three free audits a month for the three-month trial and capped minor updates included for the first 3 months only, then they end. <span class="deal-compare-save">That&rsquo;s $1,075–$2,375 less</span> than the typical site-only price.
+            <strong>Compare it:</strong> elsewhere, a one-page website alone typically runs <s>$1,200–$2,500</s> — before any monthly care. With me, this limited-spots deal is <strong>one flat price</strong> with up to three free audits a month for the three-month trial and capped minor updates included for the first 3 months only, then they end. <span class="deal-compare-save">That&rsquo;s $1,075–$2,375 less</span> than the typical site-only price.
           </div>
           <ul class="deal-includes">
             <li><span><strong>One-page website</strong> — clean, professional, built for phones first, with who you are, what you do, and how to reach you</span></li>
             <li><span><strong>Unlimited photos</strong> — there&rsquo;s no limit to how many photos you can add to your website</span></li>
-            <li><span><strong>Up to three free audits a month — three-month trial</strong> — I check your site and setup up to three times a month during the three-month trial, included in the $125, for cracks, broken links, and missed customers — then the audits end</span></li>
+            <li><span><strong>Up to three free audits a month — three-month trial</strong> — I check your site and setup up to three times a month during the three-month trial, included in the price, for cracks, broken links, and missed customers — then the audits end</span></li>
             <li><span><strong>Minor updates included</strong> — text, photos, hours, and links, up to 3 small changes a month for the first 3 months only, then they end. New pages, redesigns, and bigger changes are quoted separately</span></li>
           </ul>
           <div class="deal-actions">
-            <a class="btn" href="mailto:homewardpropertysolutions@gmail.com?subject=%24125%20New%20Year%27s%20Website%20Deal%20%E2%80%94%20I%20want%20to%20claim%20it&amp;body=Hello%2C%0A%0AI%20saw%20the%20%24125%20New%20Year%27s%20sale%20(with%20up%20to%20three%20free%20audits%20a%20month%20for%20the%20three-month%20trial%20and%20minor%20updates%20included%20for%20the%20first%203%20months%20only%2C%20then%20they%20end)%20and%20I%27d%20like%20to%20claim%20this%20deal%20before%20January%201%2C%202027.%0A%0AName%3A%0ABusiness%3A%0APhone%3A%0A%0AThank%20you!">Claim the $125 deal</a>
+            <a class="btn" href="mailto:homewardpropertysolutions@gmail.com?subject=One-Page%20Website%20Deal%20%E2%80%94%20I%20want%20to%20claim%20it&amp;body=Hello%2C%0A%0AI%20saw%20the%20one-page%20website%20deal%20(with%20up%20to%20three%20free%20audits%20a%20month%20for%20the%20three-month%20trial%20and%20minor%20updates%20included%20for%20the%20first%203%20months%20only%2C%20then%20they%20end)%20and%20I%27d%20like%20to%20claim%20it%20before%20January%201%2C%202027.%0A%0AName%3A%0ABusiness%3A%0APhone%3A%0A%0AThank%20you!">Claim this deal</a>
             <a class="btn btn-ghost" href="#free-audit">Get my free evaluation first</a>
             <button class="btn btn-ghost" type="button" data-open-tab="previews">See the watermarked preview first</button>
           </div>
           <p class="live-inline"><strong>Live &amp; Published:</strong> Your website goes live and published after purchase — <strong>your web link will be live after purchase</strong>, ready to share with customers.</p>
-          <p class="deal-fine">Sale price $125 through New Year&rsquo;s (January 1, 2027). Includes up to three free audits a month for the three-month trial and minor updates (text, photos, hours, links) — up to 3 small changes a month for the first 3 months only — then the audits and minor updates end. There&rsquo;s no limit to how many photos you can add to the website. New pages, redesigns, and bigger changes are quoted separately. This promotion has limited inclusions and is not the full premium package. Exact start date and scope confirmed by email before anything begins.</p>
+          <p class="deal-fine">This sale price runs through New Year&rsquo;s (January 1, 2027). Includes up to three free audits a month for the three-month trial and minor updates (text, photos, hours, links) — up to 3 small changes a month for the first 3 months only — then the audits and minor updates end. There&rsquo;s no limit to how many photos you can add to the website. New pages, redesigns, and bigger changes are quoted separately. This promotion has limited inclusions and is not the full premium package. Exact start date and scope confirmed by email before anything begins.</p>
         </div>
       </section>
       </div>
@@ -4281,61 +4238,20 @@
         <div class="wrap">
           <div class="section-head">
             <span class="pkg-tag">See it first &middot; Watermarked until paid</span>
-            <h2 id="deal-previews-heading">Preview both deals before you pay — $125 &amp; $750</h2>
-            <p>You should never have to pay for a website you haven&rsquo;t seen. Below are <strong>previews of both website deals</strong> — the <strong>$125 one-page deal</strong> and the <strong>$750 Basic Package</strong> — so you can see exactly what each one looks like before any money changes hands. Every preview carries a <strong>PREVIEW watermark all over it</strong>: look as long as you like, but the watermark stays on until the deal is paid for. <strong>The moment your payment is confirmed, your clean, watermark-free version is unlocked, live and published with your real business on it — and your web link will be live after purchase.</strong></p>
+            <h2 id="deal-previews-heading">Preview the package before you pay — $750</h2>
+            <p>You should never have to pay for a website you haven&rsquo;t seen. Below is a <strong>preview of the $750 Basic Package</strong> — so you can see exactly what it looks like before any money changes hands. The preview carries a <strong>PREVIEW watermark all over it</strong>: look as long as you like, but the watermark stays on until the package is paid for. <strong>The moment your payment is confirmed, your clean, watermark-free version is unlocked, live and published with your real business on it — and your web link will be live after purchase.</strong></p>
             <p class="live-inline"><strong>Live &amp; Published:</strong> After purchase, your website is <strong>live and published</strong> for everyone to see — <strong>your web link will be live after purchase</strong>, ready to share, post, and put on your cards and flyers.</p>
           </div>
 
           <div class="preview-grid">
-            <article class="preview-card">
-              <div class="preview-head">
-                <span class="pkg-tag">Deal 1 &middot; One page &middot; Limited spots</span>
-                <h3>The $125 One-Page Website — preview</h3>
-                <p class="preview-sub">One clean page with who you are, what you do, your prices, and how to reach you — built for phones first. Up to three free audits a month for the three-month trial &amp; minor updates included for the first 3 months only, then they end.</p>
-                <div class="preview-price-row">
-                  <span class="pkg-price">$125</span>
-                  <span class="pkg-price-note" style="margin:0;">one-time &middot; through Jan 1, 2027</span>
-                </div>
-              </div>
-              <div class="preview-frame" role="img" aria-label="Watermarked preview sample of the $125 one-page website: a single page with a business name header, tap-to-call button, services, prices, and hours. The word PREVIEW is watermarked across the whole preview.">
-                <div class="mock-bar" aria-hidden="true"><span></span><span></span><span></span><em>yourbusiness.example — preview</em></div>
-                <div class="mock-hero" style="background:#17452f;" aria-hidden="true">
-                  <p class="mock-biz">Your Business Name</p>
-                  <p class="mock-tag">What you do, said plainly — so customers know in seconds.</p>
-                  <span class="mock-call">Tap to Call</span>
-                </div>
-                <div class="mock-body" aria-hidden="true">
-                  <div class="mock-line mid"></div><div class="mock-line"></div><div class="mock-line short"></div>
-                  <div class="mock-chips"><span>Your Service 1</span><span>Your Service 2</span><span>Your Service 3</span><span>Your Prices</span></div>
-                  <div class="mock-line"></div><div class="mock-line mid"></div>
-                  <p class="mock-note-line">Your hours &middot; Your service area &middot; Tap-to-text &amp; tap-to-call</p>
-                </div>
-                <div class="wm-overlay" aria-hidden="true"></div>
-                <span class="wm-stamp" aria-hidden="true">PREVIEW</span>
-              </div>
-              <p class="preview-lock"><span><strong>Watermarked until paid.</strong> This preview is for looking — screenshots keep the watermark. Pay the $125 and the clean version unlocks, built with your real name, photos, services &amp; prices — then it goes <strong>live and published, and your web link will be live after purchase</strong>.</span></p>
-              <div class="preview-body">
-                <ul class="check-list">
-                  <li><span><strong>One full page</strong> — header, services, prices, hours &amp; contact, all on one page</span></li>
-                  <li><span><strong>Tap-to-call &amp; tap-to-text</strong> — customers reach you in one tap</span></li>
-                  <li><span><strong>Up to three free audits a month — three-month trial</strong> — plus up to 3 small changes a month for the first 3 months, then the audits and minor updates end</span></li>
-                </ul>
-                <div class="preview-actions">
-                  <a class="btn" href="mailto:homewardpropertysolutions@gmail.com?subject=%24125%20deal%20%E2%80%94%20I%20saw%20the%20watermarked%20preview&amp;body=Hello%2C%0A%0AI%20saw%20the%20watermarked%20preview%20of%20the%20%24125%20one-page%20website%20deal%20and%20I%27d%20like%20to%20go%20ahead.%20I%20understand%20the%20preview%20stays%20watermarked%20until%20I%20pay%2C%20and%20the%20clean%20version%20unlocks%20once%20my%20payment%20is%20confirmed.%0A%0AName%3A%0ABusiness%3A%0APhone%3A%0A%0AThank%20you!">I want the $125 deal</a>
-                  <button class="btn btn-ghost" type="button" data-open-tab="deal">See every $125 detail</button>
-                  <button class="btn btn-ghost" type="button" data-open-tab="customize">Customize it — add only what I want</button>
-                </div>
-              </div>
-            </article>
-
-            <article class="preview-card featured">
+<article class="preview-card featured">
               <div class="preview-head">
                 <span class="pkg-tag">Deal 2 &middot; Tier 1 &middot; 3 pages</span>
                 <h3>The $750 Basic Package — preview</h3>
                 <p class="preview-sub">A step up from one page: a real 3-page website — Home, Services &amp; Prices, and Contact — with Google placement basics and a contact form built in.</p>
                 <div class="preview-price-row">
                   <span class="pkg-price">$750</span>
-                  <span class="pkg-price-note" style="margin:0;">one-time &middot; paid in full before work starts &middot; save $100 vs. pieces bought separately</span>
+                  <span class="pkg-price-note" style="margin:0;">one-time &middot; 50% deposit ($375) to start, balance before launch &middot; save $100 vs. pieces bought separately</span>
                 </div>
               </div>
               <div class="preview-frame" role="img" aria-label="Watermarked preview sample of the $750 Basic Package website: three pages — Home, Services and Prices, and Contact — with a contact form, Google placement basics, and social links. The word PREVIEW is watermarked across the whole preview.">
@@ -4360,7 +4276,7 @@
                 <div class="wm-overlay" aria-hidden="true"></div>
                 <span class="wm-stamp" aria-hidden="true">PREVIEW</span>
               </div>
-              <p class="preview-lock"><span><strong>Watermarked until paid.</strong> Same rule as the $125 preview: look all you want, the watermark stays until the $750 is paid in full — then your clean 3-page site unlocks, gets built with your real business on it, and goes <strong>live and published — your web link will be live after purchase</strong>.</span></p>
+              <p class="preview-lock"><span><strong>Watermarked until paid.</strong> Look all you want, the watermark stays on until your package is paid — a 50% deposit starts the work, and your clean 3-page site unlocks once the balance is paid before launch, gets built with your real business on it, and goes <strong>live and published — your web link will be live after purchase</strong>.</span></p>
               <div class="preview-body">
                 <ul class="check-list">
                   <li><span><strong>Up to 3 pages</strong> — Home, Services &amp; Prices, Contact</span></li>
@@ -4381,7 +4297,7 @@
             <li>
               <span class="num" aria-hidden="true">1</span>
               <h3>Preview it first</h3>
-              <p>Look over both previews above — and when we build a mockup for your business, it comes to you watermarked the same way, so you see your real page before you pay.</p>
+              <p>Look over the preview above — and when we build a mockup for your business, it comes to you watermarked the same way, so you see your real page before you pay.</p>
             </li>
             <li>
               <span class="num" aria-hidden="true">2</span>
@@ -4395,7 +4311,7 @@
             </li>
           </ol>
 
-          <p class="price-note">These two previews are layout samples showing what each deal includes — your own mockup uses your business name, your photos (Your Photos tab), and your style picks (Mockup Style tab). Want a different mix than either deal? <a href="#customize-package">Build your own package in the Customize Package tab</a> — start from either deal and add only the pieces you want.</p>
+          <p class="price-note">These two previews are layout samples showing what each deal includes — your own mockup uses your business name, your photos (Your Photos tab), and your style picks (Mockup Style tab). Want a different mix? <a href="#customize-package">Build your own package in the Customize Package tab</a> and add only the pieces you want.</p>
         </div>
       </section>
       </div>
@@ -4407,21 +4323,16 @@
           <div class="section-head">
             <span class="pkg-tag">Your package &middot; Your picks &middot; Real prices</span>
             <h2 id="customize-heading">Customize your package — add only what you want</h2>
-            <p>Don&rsquo;t want a whole set package? You don&rsquo;t have to take one. <strong>Start from the $125 deal, the $750 Basic Package, or no base at all — then add just the pieces you actually want</strong>, each at its own price from the package breakdowns on this site. Your custom total builds as you tap, and you can send it in or drop it into your total at the end of the page.</p>
+            <p>Don&rsquo;t want a whole set package? You don&rsquo;t have to take one. <strong>Start from the $750 Basic Package, or no base at all — then add just the pieces you actually want</strong>, each at its own price from the package breakdowns on this site. Your custom total builds as you tap, and you can send it in or drop it into your total at the end of the page.</p>
           </div>
 
           <h3 class="style-group-title">Step 1 — Pick your starting point</h3>
           <p class="style-group-sub">Tap one base — or skip this and build from single pieces only.</p>
           <div class="est-rows" id="custBaseRows" role="group" aria-label="Choose a starting deal">
-            <div class="est-row">
-              <div class="est-info"><strong>$125 one-page website deal — start here</strong><span>One page, up to three free audits a month for the three-month trial &amp; minor updates included for the first 3 months only, then they end. Preview it watermarked in the Deal Previews tab.</span></div>
-              <span class="est-price">$125</span>
-              <button class="est-add" type="button" data-cust-base data-name="$125 one-page website deal" data-id="one-page-125" data-price="125" data-label="$125 one-time · through Jan 1, 2027" aria-pressed="false">+ Add</button>
-            </div>
-            <div class="est-row">
+<div class="est-row">
               <div class="est-info"><strong>$750 Basic Package — start here</strong><span>Up to 3 pages, Google basics, contact form &amp; social links. Preview it watermarked in the Deal Previews tab.</span></div>
               <span class="est-price">$750</span>
-              <button class="est-add" type="button" data-cust-base data-name="Basic Package — Tier 1" data-id="basic-750" data-price="750" data-label="$750 one-time · paid in full before work starts" aria-pressed="false">+ Add</button>
+              <button class="est-add" type="button" data-cust-base data-name="Basic Package — Tier 1" data-id="basic-750" data-price="750" data-label="$750 one-time · 50% deposit ($375) to start, balance before launch" aria-pressed="false">+ Add</button>
             </div>
             <div class="est-row">
               <div class="est-info"><strong>Intermediate Package — Tier 2</strong><span>Up to 5 pages, SEO &amp; Google setup, social setup, forms, 5 launch posts &amp; QR code.</span></div>
@@ -4438,6 +4349,11 @@
           <h3 class="style-group-title">Step 2 — Add the pieces you want</h3>
           <p class="style-group-sub">Every piece is sold on its own at the price shown — the same per-item prices from the package breakdowns. Tap as many or as few as you like; tap again to take one back off.</p>
           <div class="est-rows" id="custAddonRows" role="group" aria-label="Add pieces to your package">
+            <div class="est-row">
+              <div class="est-info"><strong>Missed-call text-back</strong><span>If a customer calls and you miss it, they automatically get a text with a path to request a quote — so they ask you for the job instead of calling the next business.</span></div>
+              <span class="est-price">By quote</span>
+              <button class="est-add" type="button" data-cust-addon data-name="Missed-call text-back — automatic text with a quote-request path when a call is missed" data-id="missed-call-text-back-quote" data-price="0" data-label="Priced by quote · confirmed by email before anything starts" aria-pressed="false">+ Add</button>
+            </div>
             <div class="est-row">
               <div class="est-info"><strong>Rebrand</strong><span>Logo direction, colors, fonts &amp; wording — so everything looks like one business.</span></div>
               <span class="est-price">$300</span>
@@ -4744,7 +4660,8 @@
               <p><strong>Month-to-month:</strong> $550/mo Admin or $850/mo Digital, no long commitment — the flexible way to start. <strong>3-month:</strong> $495/mo Admin ($1,485 total) or $765/mo Digital ($2,295 total) for the term.</p>
               <p><strong>6-month:</strong> $440/mo Admin ($2,640 total) or $722.50/mo Digital ($4,335 total) for the term. <strong>Yearly:</strong> $385/mo Admin ($4,620 total) or $680/mo Digital ($8,160 total) for 12 months — the lowest rate.</p>
               <p><strong>Special Promotion:</strong> the rates in this graph are the promotion rates, available through New Year&rsquo;s — until January 1, 2027. Lock your term in before then to get that rate for your term.</p>
-              <p><strong>Confirmed before anything starts:</strong> your exact plan, term, total, start date, and what&rsquo;s included are confirmed by email before any work begins — no work starts until you approve it. The $125 website deal is a separate one-time offer (includes up to three free audits a month for the three-month trial and minor updates — up to 3 small changes a month for the first 3 months only — then the audits and minor updates end; new pages, redesigns, and bigger changes quoted separately; limited inclusions, not the full premium package) and is not a monthly plan in this graph.</p>
+              <p><strong>Refund policy — large packages:</strong> Intermediate, Expert, and the Full Website Package carry a 30-day window: if the work does not make a difference in your business within 30 days, the deposit is returned, minus the work already completed.</p>
+              <p><strong>Confirmed before anything starts:</strong> your exact plan, term, total, start date, and what&rsquo;s included are confirmed by email before any work begins — no work starts until you approve it.</p>
             </div>
           </div>
         </div>
@@ -4884,9 +4801,9 @@
             <li>
               <div class="service">
                 <strong>One-page website</strong>
-                <span>A clean, professional one-page site that tells customers who you are and how to reach you.</span>
+                <span>A clean, professional one-page site that tells customers who you are and how to reach you. Price and every detail are in the One-Page Website tab.</span>
               </div>
-              <div class="price">$125</div>
+              <button class="glance-link" type="button" data-open-tab="deal">Details</button>
             </li>
             <li>
               <div class="service">
@@ -4916,6 +4833,13 @@
               </div>
               <div class="price">$50<small>/day</small></div>
             </li>
+            <li>
+              <div class="service">
+                <strong>Missed-call text-back</strong>
+                <span>Miss a call and your customer automatically gets a text with a path to request a quote — so they ask you for the job instead of calling the next business.</span>
+              </div>
+              <div class="price">By quote</div>
+            </li>
           </ul>
           <p class="price-note">Not sure which fits? Email me what&rsquo;s piling up and I&rsquo;ll point you to the right option. Monthly support is also available in 3-month, 6-month, and yearly plans in the Monthly Plans tab — longer plan, lower monthly rate, now as a Special Promotion through New Year&rsquo;s (until January 1, 2027).</p>
         </div>
@@ -4929,18 +4853,10 @@
             <p>Straight prices for everything else — tap Details on any line to open its tab with every single detail spelled out.</p>
           </div>
           <ul class="price-list">
-            <li>
+<li>
               <div class="service">
-                <strong>$125 one-page website deal</strong>
-                <span>Limited spots through January 1, 2027. Up to three free audits a month for the three-month trial &amp; minor updates included for the first 3 months only, then they end.</span>
-              </div>
-              <div class="price">$125</div>
-              <button class="glance-link" type="button" data-open-tab="deal">Details</button>
-            </li>
-            <li>
-              <div class="service">
-                <strong>Preview both deals before you pay</strong>
-                <span>See the $125 one-page deal and the $750 Basic Package first — both previews watermarked until paid, clean versions unlock after payment.</span>
+                <strong>Preview the package before you pay</strong>
+                <span>See the $750 Basic Package first — the preview is watermarked until paid, and the clean version unlocks after payment.</span>
               </div>
               <div class="price">Free look</div>
               <button class="glance-link" type="button" data-open-tab="previews">Previews</button>
@@ -5060,23 +4976,12 @@
         <div class="wrap">
           <div class="section-head">
             <h2 id="compare-heading">Compare the numbers — see how much you save with me</h2>
-            <p>Same work, very different price. Here&rsquo;s what this kind of help typically costs elsewhere, side by side with my price — and exactly what you keep in your pocket, especially on the short-term $125 deal. And the saving isn&rsquo;t only money: doing all of this on your own means doing it in your spare hours, on top of running the business. With me, it&rsquo;s handled for you — professionally set up to help you get found and booked — for less than piecing it together.</p>
+            <p>Same work, very different price. Here&rsquo;s what this kind of help typically costs elsewhere, side by side with my price — and exactly what you keep in your pocket. And the saving isn&rsquo;t only money: doing all of this on your own means doing it in your spare hours, on top of running the business. With me, it&rsquo;s handled for you — professionally set up to help you get found and booked — for less than piecing it together.</p>
           </div>
 
           <div class="compare-card">
             <div class="compare-head" aria-hidden="true">
               <span>Service</span><span>Typical elsewhere</span><span>With us</span><span>You save</span>
-            </div>
-
-            <div class="compare-row deal-row">
-              <div class="compare-service">
-                <strong>One-page website + up to 3 free audits a month &amp; minor updates — 3-month trial</strong>
-                <span>The New Year&rsquo;s deal: your site built, then up to three free audits a month for the three-month trial and minor updates (text, photos, hours, links) — up to 3 small changes a month for the first 3 months only — then the audits and minor updates end. New pages, redesigns, and bigger changes quoted separately.</span>
-                <span class="compare-deal-tag">Limited spots · Thru Jan 1, 2027</span>
-              </div>
-              <div class="compare-others"><s>$1,200–$2,500</s><small>for the website alone, before monthly care</small></div>
-              <div class="compare-mine">$125<small>deal price · through Jan 1, 2027</small></div>
-              <div class="compare-save">Save $1,075–$2,375<small>vs. typical site-only price</small></div>
             </div>
 
             <div class="compare-row">
@@ -5109,14 +5014,9 @@
               <div class="compare-save">Save up to $200/mo<small>up to $365/mo on the yearly plan</small></div>
             </div>
 
-            <div class="compare-foot">
-              <p><strong>Bottom line on the deal:</strong> $125 now vs. $1,200–$2,500 elsewhere for the site alone — and up to three free audits a month for the three-month trial plus capped minor updates are included for the first 3 months only, then they end — not added on.</p>
-              <a class="btn" href="mailto:homewardpropertysolutions@gmail.com?subject=%24125%20New%20Year%27s%20Website%20Deal%20%E2%80%94%20I%20want%20to%20claim%20it&amp;body=Hello%2C%0A%0AI%20saw%20the%20price%20comparison%20and%20the%20%24125%20New%20Year%27s%20sale%20(with%20up%20to%20three%20free%20audits%20a%20month%20for%20the%20three-month%20trial%20and%20minor%20updates%20included%20for%20the%20first%203%20months%20only%2C%20then%20they%20end)%20and%20I%27d%20like%20to%20claim%20this%20deal%20before%20January%201%2C%202027.%0A%0AName%3A%0ABusiness%3A%0APhone%3A%0A%0AThank%20you!">Claim the $125 deal</a>
+</div>
 
-            </div>
-          </div>
-
-          <p class="price-note">&ldquo;Typical elsewhere&rdquo; shows common market ranges for similar freelance and small-agency work — not a quote from one specific company, and prices elsewhere vary by scope and city. My prices above are exact: the $125 deal is $125 through New Year&rsquo;s (January 1, 2027), with up to three free audits a month for the three-month trial and minor updates included for this deal — up to 3 small changes a month for the first 3 months only — then the audits and minor updates end; new pages, redesigns, and bigger changes are quoted separately. This promotion has limited inclusions and is not the full premium package. Your exact scope is confirmed by email before anything begins.</p>
+          <p class="price-note">&ldquo;Typical elsewhere&rdquo; shows common market ranges for similar freelance and small-agency work — not a quote from one specific company, and prices elsewhere vary by scope and city. My prices above are exact. Your exact scope is confirmed by email before anything begins.</p>
         </div>
       </section>
       </div>
@@ -5414,8 +5314,8 @@
 
           <div class="deal-bar">
             <strong>How the deals work:</strong> Social only? Take the $850/mo promotion above — no website required. Need promotion every day? Daily advertisements are $75/day with the social promotion — and yes, Google is included.
-            Website only, kept simple? The $125 one-page website still stands.
             Want both done properly, together? The $2,100 bundle covers the full website <em>and</em> the social launch — and continuing monthly promotion after launch stays at the $850/mo rate — or $680/mo on the yearly plan. Email which route you want and I&rsquo;ll confirm the exact price before anything starts.
+            <br /><br /><strong>30-day refund policy:</strong> the Full Website Package comes with a 30-day window — if the work does not make a difference in your business within 30 days, your deposit is returned, minus the work already completed.
             <br /><br /><strong>Don&rsquo;t see the right package for you?</strong> That&rsquo;s okay — <a href="#custom-quote">describe exactly what you want in the Custom Quote tab</a> in as much detail as you can, including the touch-ups you&rsquo;d like, and I&rsquo;ll get back to you with a custom quote.
           </div>
         </div>
@@ -5430,7 +5330,7 @@
             <h2 id="tiers-heading">Package deals — three tiers, priced in the open</h2>
             <p>Pick the tier that fits where your business is right now. Every tier shows the full breakdown — what each piece costs on its own, what the package price is, and exactly what you save. No mystery totals, and the scope is capped in writing so the price you see is the price you pay. <strong>Tap a tier&rsquo;s price to add the whole package to your total</strong> at the end of the page.</p>
             <p><strong>Can&rsquo;t afford the whole package? You don&rsquo;t have to take it all.</strong> Every single thing inside these tiers is also sold on its own, at the individual price shown next to it in the breakdown. If you only need one or two pieces, tap <strong>Add to my total</strong> on just those items — each one is priced by itself, so you can see exactly what that one thing is worth and buy only what you need.</p>
-            <p><strong>Want to see before you pay — and build your own mix?</strong> The <a href="#deal-previews">Deal Previews tab</a> shows the $125 deal and this $750 Basic Package as watermarked previews — the watermark stays on until paid, then the clean version unlocks. The <a href="#customize-package">Customize Package tab</a> lets you start from either deal and add only the pieces you want, with your custom total built as you tap.</p>
+            <p><strong>Want to see before you pay — and build your own mix?</strong> The <a href="#deal-previews">Deal Previews tab</a> shows this $750 Basic Package as a watermarked preview — the watermark stays on until paid, then the clean version unlocks. The <a href="#customize-package">Customize Package tab</a> lets you start from the package and add only the pieces you want, with your custom total built as you tap.</p>
           </div>
 
           <div class="tier-grid">
@@ -5438,7 +5338,7 @@
               <span class="pkg-tag">Tier 1 — Start here</span>
               <h3>Basic Package</h3>
               <div class="pkg-price">$750</div>
-              <p class="pkg-price-note">One-time price. Paid in full before work starts.</p>
+              <p class="pkg-price-note">One-time price. 50% deposit ($375) to start; balance due before launch.</p>
               <span class="tier-save">You save $100 vs. buying separately</span>
               <div class="value-breakdown">
                 <h4>The numbers, broken down — each piece sold on its own too</h4>
@@ -5457,7 +5357,7 @@
                 <li><span><strong>Your words &amp; photos</strong> — you supply the text, photos, and prices; I build it all in</span></li>
                 <li><span><strong>1 revision round included</strong> — one round of tweaks after you see the first version</span></li>
               </ul>
-              <a class="btn" href="mailto:homewardpropertysolutions@gmail.com?subject=Basic%20Package%20%E2%80%94%20%24750&amp;body=Hello%2C%0A%0AI%27d%20like%20the%20Basic%20Package%20(%24750%20one-time%2C%20paid%20in%20full%20before%20work%20starts).%0A%0AName%3A%0ABusiness%3A%0APhone%3A%0A%0AThank%20you!">Get the Basic Package</a>
+              <a class="btn" href="mailto:homewardpropertysolutions@gmail.com?subject=Basic%20Package%20%E2%80%94%20%24750&amp;body=Hello%2C%0A%0AI%27d%20like%20the%20Basic%20Package%20(%24750%20one-time%3B%2050%25%20deposit%20of%20%24375%20to%20start%2C%20balance%20before%20launch).%0A%0AName%3A%0ABusiness%3A%0APhone%3A%0A%0AThank%20you!">Get the Basic Package</a>
             </article>
 
             <article class="pkg-card featured tier-card">
@@ -5521,7 +5421,9 @@
           <div class="tier-terms">
             <strong>How payment &amp; scope work — the same on every tier:</strong>
             <ul>
-              <li><strong>Basic is paid in full upfront.</strong> Intermediate and Expert start with a <strong>50% deposit</strong>, with the balance due before launch — no work begins until payment is confirmed.</li>
+              <li><strong>Every tier starts with a 50% deposit</strong> — Basic $375, Intermediate $782.50, Expert $1,094.50 — with the balance due before launch — no work begins until payment is confirmed.</li>
+              <li><strong>Monthly payments are an option too:</strong> if you would rather spread a package out monthly than pay the deposit and balance, just say so — your exact payment schedule is confirmed by email before anything begins.</li>
+              <li><strong>30-day refund policy — large packages:</strong> Intermediate and Expert come with a 30-day window. If the work does not make a difference in your business within 30 days, your deposit is returned, minus the work already completed.</li>
               <li><strong>Page counts and revision rounds are capped</strong> at what&rsquo;s listed for your tier. Extra pages, extra revisions, redesigns, and bigger changes are quoted separately in writing before any extra work happens — never added to your bill by surprise.</li>
               <li><strong>You supply</strong> your photos, text, and prices; I build everything else in.</li>
               <li><strong>Monthly help stays separate</strong> — ongoing support is Admin at $550/mo or Digital at $850/mo in the Monthly Plans tab, prepaid monthly.</li>
@@ -5529,13 +5431,7 @@
             </ul>
           </div>
 
-          <div class="standalone-deal">
-            <span class="pkg-tag">Separate from these packages</span>
-            <h3>The $125 deal stands on its own — Limited Edition</h3>
-            <p>The <strong>$125 one-page website</strong> is <strong>not part of the three tiers above</strong> and isn&rsquo;t bundled with them. It&rsquo;s its own <strong>limited-edition, one-time deal — one page, one flat $125 price, available only until January 1, 2027</strong>. When it&rsquo;s gone, it&rsquo;s gone — the tiers above are the regular way to buy a website after that.</p>
-            <a class="btn btn-ghost" href="#special-deal">See the $125 Limited-Edition deal</a>
-          </div>
-        </div>
+</div>
       </section>
       </div>
 
@@ -5637,7 +5533,7 @@
             <button class="btn btn-ghost glance-link" type="button" data-open-tab="photos" style="min-height:48px; padding:12px 22px;">Send your photos in the Your Photos tab</button>
           </div>
 
-          <p class="price-note">Curious where your own site stands? Start with the <a href="#free-audit">free business evaluation</a> in the Free Evaluation tab — you&rsquo;ll get the findings in writing and a walk-through by text or email, before you spend anything. Prefer to go straight to a rebuild? The audit is also part of the <a href="#packages">$2,100 Full Website Package</a> — or start simple with the <a href="#services">$125 one-page website</a>.</p>
+          <p class="price-note">Curious where your own site stands? Start with the <a href="#free-audit">free business evaluation</a> in the Free Evaluation tab — you&rsquo;ll get the findings in writing and a walk-through by text or email, before you spend anything. Prefer to go straight to a rebuild? The audit is also part of the <a href="#packages">$2,100 Full Website Package</a>.</p>
         </div>
       </section>
       </div>
@@ -6824,7 +6720,7 @@
                 <div class="field full">
                   <label for="ph-project">These photos are for</label>
                   <select id="ph-project">
-                    <option value="My $125 one-page website mockup" selected>My $125 one-page website mockup</option>
+                    <option value="My one-page website mockup" selected>My one-page website mockup</option>
                     <option value="My live website — add them to my site">My live website — add them to my site</option>
                     <option value="A website package (Basic / Intermediate / Expert)">A website package (Basic / Intermediate / Expert)</option>
                     <option value="The Full Website Package">The Full Website Package</option>
@@ -6980,15 +6876,10 @@
           <h3 class="style-group-title">Start with a website</h3>
           <p class="style-group-sub">Tap one — or skip this if you only want add-ons.</p>
           <div class="est-rows" id="estBaseRows" role="group" aria-label="Choose a website package">
-            <div class="est-row">
-              <div class="est-info"><strong>$125 one-page website deal</strong><span>Limited spots through January 1, 2027. Up to three free audits a month for the three-month trial &amp; minor updates included for the first 3 months only, then they end.</span></div>
-              <span class="est-price">$125</span>
-              <button class="est-add" type="button" data-est-base data-name="$125 one-page website deal" data-id="one-page-125" data-price="125" data-label="$125 one-time · through Jan 1, 2027" aria-pressed="false">+ Add</button>
-            </div>
-            <div class="est-row">
+<div class="est-row">
               <div class="est-info"><strong>Basic Package — Tier 1</strong><span>Up to 3 pages, Google basics, contact form &amp; social links.</span></div>
               <span class="est-price">$750</span>
-              <button class="est-add" type="button" data-est-base data-name="Basic Package — Tier 1" data-id="basic-750" data-price="750" data-label="$750 one-time · paid in full before work starts" aria-pressed="false">+ Add</button>
+              <button class="est-add" type="button" data-est-base data-name="Basic Package — Tier 1" data-id="basic-750" data-price="750" data-label="$750 one-time · 50% deposit ($375) to start, balance before launch" aria-pressed="false">+ Add</button>
             </div>
             <div class="est-row">
               <div class="est-info"><strong>Intermediate Package — Tier 2</strong><span>Up to 5 pages, SEO &amp; Google setup, social setup, forms, 5 launch posts &amp; QR code.</span></div>
@@ -7261,7 +7152,7 @@
               <div class="signup-copy">
                 <h2 style="font-size:1.35rem;">What you&rsquo;ll get in your inbox</h2>
                 <ul class="signup-perks" style="margin-top:14px;">
-                  <li><span><strong>Coupons &amp; discount deals</strong> — including deals like the $125 one-page website and 10% off offers</span></li>
+                  <li><span><strong>Coupons &amp; discount deals</strong> — including coupons and 10% off offers</span></li>
                   <li><span><strong>Sale &amp; promotion alerts</strong> — Special Promotion plan savings and seasonal offers through January 1, 2027</span></li>
                   <li><span><strong>Business updates</strong> — new services, new packages, and helpful openings when spots open up</span></li>
                   <li><span><strong>Unsubscribe anytime</strong> — just reply to any email and ask to be removed</span></li>
@@ -7327,11 +7218,7 @@
               <h3 class="account-col-head">Memberships &amp; packages — what you can be on</h3>
               <p class="account-col-sub">These are the memberships and packages on this site. Pick yours in the form — if you&rsquo;re not on one yet, start with the free evaluation and I&rsquo;ll match you to the right one.</p>
               <div class="member-rows">
-                <div class="member-row">
-                  <div class="member-info"><strong>$125 Website Member</strong><span>One-page website deal — up to three free audits a month for the three-month trial &amp; minor updates included for the first 3 months only, then they end (up to 3 small changes a month).</span></div>
-                  <div class="member-price">$125<small>One-time</small></div>
-                </div>
-                <div class="member-row">
+<div class="member-row">
                   <div class="member-info"><strong>Basic Package Member — Tier 1</strong><span>Up to 3 pages, Google basics, contact form &amp; social links.</span></div>
                   <div class="member-price">$750<small>One-time</small></div>
                 </div>
@@ -7477,7 +7364,7 @@
                   <label for="ac-membership">What membership / package are you on?</label>
                   <select id="ac-membership">
                     <option value="Not a member yet — I want to start" selected>Not a member yet — I want to start</option>
-                    <option value="$125 One-Page Website Deal — $125 one-time">$125 One-Page Website Deal — $125 one-time</option>
+                    <option value="One-Page Website Deal — one-time">One-Page Website Deal — one-time</option>
                     <option value="Basic Package (Tier 1) — $750 one-time">Basic Package (Tier 1) — $750 one-time</option>
                     <option value="Intermediate Package (Tier 2) — $1,565 one-time">Intermediate Package (Tier 2) — $1,565 one-time</option>
                     <option value="Expert Package (Tier 3) — $2,189 one-time">Expert Package (Tier 3) — $2,189 one-time</option>
@@ -7623,23 +7510,13 @@
           <div class="total-card">
             <div class="cart-items" id="cartSummaryItems" aria-live="polite"></div>
             <div class="total-grand"><span>Total</span><strong id="cartSummaryTotal">$0</strong></div>
-            <div class="end-deal-choice" id="endDealChoice">
-              <div class="end-deal-text">
-                <p class="end-deal-kicker">One more choice — only if you want it</p>
-                <h3>$125 one-page website deal</h3>
-                <p>One clean page with who you are, what you do, and how to reach you — plus up to three free audits a month for the three-month trial and minor updates (up to 3 small changes a month for the first 3 months only), then the audits and minor updates end. Through January 1, 2027.</p>
-                <p class="end-deal-price"><span class="now">$125</span> one-time</p>
-                <p><strong>Your choice:</strong> it is <strong>not</strong> added for you. Tap the button only if you want it in your total — tap again anytime to take it back off.</p>
-              </div>
-              <button class="add-btn end-deal-btn" type="button" id="endDealBtn" aria-pressed="false">Add the $125 deal to my total</button>
-            </div>
-            <div class="total-actions">
+<div class="total-actions">
               <a class="btn btn-square" href="https://square.link/u/NHRUJv4t" target="_blank" rel="noopener noreferrer">Pay my total with Square</a>
               <p class="paypal-helper">This pays for <strong>everything you picked</strong> — not just one deal. Your total is <strong class="pay-total-amt">$0</strong>: pay online with Square — type that total in where it asks for the amount.</p>
               <button class="cart-clear" type="button" id="cartSummaryClear">Clear all picks</button>
             </div>
             <p class="live-inline"><strong>Live &amp; Published after you pay:</strong> If your total includes a website, your website will be <strong>live and published</strong> once your purchase is confirmed — <strong>your web link will be live after purchase</strong>, ready to share with customers.</p>
-            <p class="total-note">That&rsquo;s the total for everything you picked — nothing more added. We confirm your exact total, scope, and start date before anything begins, and no work starts until you approve it. Some packages start with a 50% deposit (Basic is paid in full) — that&rsquo;s confirmed at the same time. Haven&rsquo;t seen everything yet? Look through the tabs above — website packages, monthly plans, social media promotion, custom print &amp; the Business Starter Kit, document organization, and homeowner support are all there, and you can add any of them to this same total.</p>
+            <p class="total-note">That&rsquo;s the total for everything you picked — nothing more added. We confirm your exact total, scope, and start date before anything begins, and no work starts until you approve it. The website packages start with a 50% deposit — that&rsquo;s confirmed at the same time. Monthly payments are also an option if you&rsquo;d rather spread it out — your exact payment schedule is confirmed before anything begins. Haven&rsquo;t seen everything yet? Look through the tabs above — website packages, monthly plans, social media promotion, custom print &amp; the Business Starter Kit, document organization, and homeowner support are all there, and you can add any of them to this same total.</p>
           </div>
         </div>
       </section>
@@ -7680,7 +7557,7 @@
               <div class="field">
                 <label for="rev-service">What did we help you with?</label>
                 <select id="rev-service">
-                  <option value="One-page website — $125 deal" selected>One-page website — $125 deal</option>
+                  <option value="One-page website" selected>One-page website</option>
                   <option value="Website package (Basic / Intermediate / Expert)">Website package (Basic / Intermediate / Expert)</option>
                   <option value="Full Website Package — $2,100">Full Website Package — $2,100</option>
                   <option value="Social media promotion">Social media promotion</option>
@@ -8270,7 +8147,7 @@
           lines.push('My custom total: ' + fmt(total));
           lines.push('Anything else I want: ' + (notes || 'Nothing extra'));
           lines.push('');
-          lines.push('I saw the watermarked previews of the $125 and $750 deals on your site. I understand previews stay watermarked until paid, and my clean version unlocks once my payment is confirmed.');
+          lines.push('I saw the watermarked preview of the $750 package on your site. I understand previews stay watermarked until paid, and my clean version unlocks once my payment is confirmed.');
           lines.push('');
           lines.push('Please confirm my exact total, scope, and start date. Thank you!');
           var href = 'mailto:homewardpropertysolutions@gmail.com?subject=' + encodeURIComponent('My custom package — ' + name) + '&body=' + encodeURIComponent(lines.join('\n'));
@@ -8628,77 +8505,6 @@
         // covers the photos while a visitor browses.
       })();
       (function () {
-        // ---------- $125 deal pop-up controller ----------
-        // On-demand only: the slim deal bar shows on page load, and the
-        // full pop-up opens only when a visitor taps "See the deal" on
-        // that bar. It never opens or re-opens by itself — it used to
-        // cover the whole page (photos included) on load and again every
-        // two minutes, which is why the site looked like it had no photos.
-        var overlay = document.getElementById('dealOverlay');
-        if (!overlay) return;
-        var bar = document.getElementById('dealBar');
-        var barDismissed = false;
-        var lastFocus = null;
-        var secondsSinceClose = 0;
-        function busyElsewhere() {
-          var signup = document.getElementById('signupOverlay');
-          var sales = document.getElementById('salesPop');
-          var chat = document.getElementById('chatPanel');
-          var cart = document.getElementById('cartDrawer');
-          return (signup && !signup.hidden) || (sales && !sales.hidden) || (chat && !chat.hidden) || (cart && !cart.hidden);
-        }
-        function showBar() {
-          if (!bar || barDismissed) return;
-          bar.hidden = false;
-          document.body.classList.add('deal-sticky-open');
-        }
-        function hideBar() {
-          if (!bar) return;
-          bar.hidden = true;
-          document.body.classList.remove('deal-sticky-open');
-        }
-        function openDeal() {
-          lastFocus = document.activeElement;
-          hideBar();
-          overlay.hidden = false;
-          document.body.classList.add('deal-open');
-          var closeBtn = overlay.querySelector('.deal-close');
-          if (closeBtn) closeBtn.focus({ preventScroll: true });
-        }
-        function closeDeal() {
-          overlay.hidden = true;
-          document.body.classList.remove('deal-open');
-          secondsSinceClose = 0;
-          // Clicking off the popup leaves the deal visible in the bar on top of the page
-          showBar();
-          if (lastFocus && typeof lastFocus.focus === 'function') {
-            try { lastFocus.focus({ preventScroll: true }); } catch (e) {}
-          }
-        }
-        if (bar) {
-          var barOpen = document.getElementById('dealBarOpen');
-          if (barOpen) barOpen.addEventListener('click', openDeal);
-          var barClose = document.getElementById('dealBarClose');
-          if (barClose) barClose.addEventListener('click', function () {
-            barDismissed = true;
-            hideBar();
-          });
-        }
-        // Show the slim deal bar on page load — not the full pop-up.
-        // The pop-up itself opens only from the bar's "See the deal"
-        // button (wired above), so the page and its photos stay visible.
-        showBar();
-        overlay.addEventListener('click', function (e) {
-          var closer = e.target.closest('[data-deal-close]');
-          if (closer) { closeDeal(); return; }
-          var linkCloser = e.target.closest('[data-deal-close-link]');
-          if (linkCloser) { closeDeal(); }
-        });
-        document.addEventListener('keydown', function (e) {
-          if (e.key === 'Escape' && !overlay.hidden) closeDeal();
-        });
-      })();
-      (function () {
         var buttons = document.querySelectorAll('.tab-btn');
         var panels = document.querySelectorAll('.tab-panel');
         if (!buttons.length || !panels.length) return;
@@ -8900,10 +8706,10 @@
             gap: [false, true],
             tips: [
               'Good — then the questions after this one check whether that website is actually doing its job.',
-              'Then anyone who looks you up online has nowhere to land — no prices, no booking, no proof you’re real. The $125 one-page website fixes exactly that. Add it right here if you need it.'
+              'Then anyone who looks you up online has nowhere to land — no prices, no booking, no proof you’re real. A proper website fixes exactly that. Add it right here if you need it.'
             ],
             suggestFor: 1,
-            suggest: { id: 'one-page-125', name: '$125 one-page website — Limited Edition deal', label: '$125 one-time · through Jan 1, 2027', price: 125, priceText: '$125', blurb: 'One clean page with who you are, what you do, your prices, and how to reach you.' }
+            suggest: { id: 'basic-750', name: 'Basic Package — Tier 1', label: '$750 one-time · 50% deposit ($375) to start, balance before launch', price: 750, priceText: '$750', blurb: 'Up to 3 pages — Home, Services & Prices, and Contact — with Google placement basics, a contact form, and your social links connected.' }
           },
           {
             place: 'prices',
@@ -8995,7 +8801,7 @@
         // question box with an add-to-cart button for their total.
         // No question count is ever shown to the visitor.
         var Q_SUGGESTS = {
-          page: { id: 'one-page-125', name: '$125 one-page website — Limited Edition deal', label: '$125 one-time · through Jan 1, 2027', price: 125, priceText: '$125', blurb: 'One clean page with who you are, what you do, your prices, and how to reach you.' },
+          page: { id: 'basic-750', name: 'Basic Package — Tier 1', label: '$750 one-time · 50% deposit ($375) to start, balance before launch', price: 750, priceText: '$750', blurb: 'Up to 3 pages — Home, Services & Prices, and Contact — with Google placement basics, a contact form, and your social links connected.' },
           clear: { id: 'full-audit-of-your-website-online-presence-200', name: 'Full audit of your website & online presence', label: '$200 one-time', price: 200, priceText: '$200', blurb: 'A full check of your website and online presence, in writing — exactly what’s unclear, missing, or costing you customers.' },
           book: { id: 'contact-quote-form-100', name: 'Contact / quote form with tap-to-call & tap-to-text', label: '$100 one-time', price: 100, priceText: '$100', blurb: 'A contact / quote form with tap-to-call and tap-to-text buttons, so visitors can reach you in one tap.' },
           grow: { id: 'google-placement-basics-150', name: 'Google placement basics — Business Profile setup', label: '$150 one-time', price: 150, priceText: '$150', blurb: 'Your Google Business Profile set up properly, so nearby customers searching for what you do can find you.' },
@@ -9235,7 +9041,7 @@
             var valStrong = document.createElement('strong');
             valStrong.textContent = 'The value: ';
             val.appendChild(valStrong);
-            val.appendChild(document.createTextNode('elsewhere, a one-page website alone typically runs $1,200–$2,500. This is $125 total, with up to three free audits a month for the three-month trial and minor updates included for the first 3 months only, then they end.'));
+            val.appendChild(document.createTextNode('elsewhere, a one-page website alone typically runs $1,200–$2,500 — before any monthly care.'));
             cartTextEl.appendChild(val);
           }
         }
@@ -9465,7 +9271,7 @@
         if (!bar || !drawer || !summaryItems) return;
 
         var CANON = {
-          'one-page-125': { name: '$125 one-page website — Limited Edition deal', label: '$125 one-time · through Jan 1, 2027' },
+          'one-page-125': { name: 'One-page website — Limited Edition deal', label: 'One-time · through Jan 1, 2027' },
           'admin-1mo': { name: 'Monthly Admin Support — 1 month', label: '$550/mo · $550 total' },
           'admin-3mo': { name: 'Monthly Admin Support — 3 months', label: '$1,485 total for the term · $495/mo' },
           'admin-6mo': { name: 'Monthly Admin Support — 6 months', label: '$2,640 total for the term · $440/mo' },
@@ -9475,7 +9281,7 @@
           'digital-6mo': { name: 'Monthly Digital Support — 6 months', label: '$4,335 total for the term · $722.50/mo' },
           'digital-year': { name: 'Monthly Digital Support — Yearly (12 months)', label: '$8,160 total for the year · $680/mo' },
           'full-website-2100': { name: 'Full Website Package', label: '$2,100 one-time package' },
-          'basic-750': { name: 'Basic Package — Tier 1', label: '$750 one-time · paid in full before work starts' },
+          'basic-750': { name: 'Basic Package — Tier 1', label: '$750 one-time · 50% deposit ($375) to start, balance before launch' },
           'intermediate-1565': { name: 'Intermediate Package — Tier 2', label: '$1,565 one-time · 50% deposit ($782.50) to start' },
           'expert-2189': { name: 'Expert Package — Tier 3', label: '$2,189 one-time · 50% deposit ($1,094.50) to start' },
           'daily-ads-75': { name: 'Daily advertisements — $75/day, includes Google', label: '$75/day · includes Google · add-on to monthly promotion' },
@@ -9675,7 +9481,7 @@
               c.btn.classList.toggle('in-cart', inCart);
               c.btn.setAttribute('aria-pressed', inCart ? 'true' : 'false');
               c.btn.textContent = c.popup
-                ? (inCart ? '✓ In your total — tap to take it off' : 'Add the $125 deal to my total')
+                ? (inCart ? '✓ In your total — tap to take it off' : 'Add this deal to my total')
                 : (inCart ? '✓ In your total' : '+ Add to my total');
             }
             if (c.priceEl) c.priceEl.setAttribute('aria-pressed', inCart ? 'true' : 'false');
@@ -9812,13 +9618,13 @@
           })(compareRows[d2]);
         }
 
-        // 5) The $125 deal tab — headline price row
+        // 5) The deal tab — headline price row
         var dealSection = document.getElementById('special-deal');
         if (dealSection) {
           var dealPriceEl = dealSection.querySelector('.deal-price-now');
           var dealRow = dealSection.querySelector('.deal-price-row');
           if (dealPriceEl && dealRow) {
-            var dealDef = resolveItem('$125 one-page website deal', 125, '$125');
+            var dealDef = resolveItem('One-page website deal', 125, 'One-time · through Jan 1, 2027');
             var dealAddRow = document.createElement('div');
             dealAddRow.className = 'deal-add-row';
             var dealBtn = makeAddBtn();
@@ -9828,16 +9634,16 @@
           }
         }
 
-        // 6) The $125 popup on page open — add from right inside it
+        // 6) The deal popup — add from right inside it
         var dealOverlay = document.getElementById('dealOverlay');
         if (dealOverlay) {
           var popupActions = dealOverlay.querySelector('.deal-actions');
           if (popupActions) {
-            var popupDef = resolveItem('$125 one-page website deal', 125, '$125');
+            var popupDef = resolveItem('One-page website deal', 125, 'One-time · through Jan 1, 2027');
             var popupBtn = document.createElement('button');
             popupBtn.type = 'button';
             popupBtn.className = 'btn btn-ghost';
-            popupBtn.textContent = 'Add the $125 deal to my total';
+            popupBtn.textContent = 'Add this deal to my total';
             popupBtn.setAttribute('aria-pressed', 'false');
             popupActions.insertBefore(popupBtn, popupActions.children[1] || null);
             controls.push({ id: popupDef.id, btn: popupBtn, priceEl: null, popup: true });
@@ -9852,14 +9658,14 @@
           }
         }
 
-        // 6b) End-of-page $125 choice — sits right by the final total.
+        // 6b) End-of-page deal choice — sits right by the final total.
         // It is only an offer: nothing is added unless the visitor taps it,
         // and tapping again takes it back off. Same cart item as the popup
-        // and deal tab, so every $125 button on the page stays in sync.
+        // and deal tab, so every deal button on the page stays in sync.
         var endDealBtn = document.getElementById('endDealBtn');
         var endDealChoice = document.getElementById('endDealChoice');
         if (endDealBtn) {
-          var endDef = resolveItem('$125 one-page website deal', 125, '$125');
+          var endDef = resolveItem('One-page website deal', 125, 'One-time · through Jan 1, 2027');
           controls.push({ id: endDef.id, btn: endDealBtn, priceEl: null, popup: true });
           endDealBtn.addEventListener('click', function () { toggleItem(endDef); });
           if (endDealChoice) {
@@ -9991,7 +9797,7 @@
         function faqAnswer(raw) {
           var t = ' ' + raw.toLowerCase() + ' ';
           if (/(price|prices|cost|how much|charge)/.test(t)) {
-            return 'Here are the main prices, all up front:\n• One-page website — $125 deal (through Jan 1, 2027)\n• Website packages — Basic $750 · Intermediate $1,565 · Expert $2,189\n• Full Website Package — $2,100\n• Social media promotion — $850/mo · 5 social posts — $175\n• Daily advertisements — $75/day, includes Google — promotion every day for businesses that need customers daily\n• Daily audits — $50/day — your website and online presence checked every day, with a short written note on anything found\n• Monthly admin support — $550/mo\n• Document organization — $65\n• Homeowner support — $45–$119\n• Custom print — flyers, postcards, business / office cards, door hangers, yard signs & QR review cards, all on the same quantity tiers: 50 for $75 · 100 for $120 · 1,000 for $250 · 5,000 for $950 — plus yard signs in a small batch: up to 20 signs for $50 if you only need a few — printing & mailing quoted separately and paid upfront; postcards can be mailed to your customers\nWant details on any of these? Just name it.';
+            return 'Here are the main prices, all up front:\n• One-page website — the deal in the One-Page Website tab (through Jan 1, 2027)\n• Website packages — Basic $750 · Intermediate $1,565 · Expert $2,189\n• Full Website Package — $2,100\n• Social media promotion — $850/mo · 5 social posts — $175\n• Daily advertisements — $75/day, includes Google — promotion every day for businesses that need customers daily\n• Daily audits — $50/day — your website and online presence checked every day, with a short written note on anything found\n• Monthly admin support — $550/mo\n• Document organization — $65\n• Homeowner support — $45–$119\n• Custom print — flyers, postcards, business / office cards, door hangers, yard signs & QR review cards, all on the same quantity tiers: 50 for $75 · 100 for $120 · 1,000 for $250 · 5,000 for $950 — plus yard signs in a small batch: up to 20 signs for $50 if you only need a few — printing & mailing quoted separately and paid upfront; postcards can be mailed to your customers\nWant details on any of these? Just name it.';
           }
           if (/(daily|advertis|every day)/.test(t)) {
             return 'Yes — daily advertisements go with Google. They are $75/day: a fresh ad goes out for your business every day, 7 days a week, on Google (your Google Business Profile, so you show up in Search & Maps) plus your social platforms — your specials, openings, and offers up front daily. It builds on the monthly Digital / Social promotion at $75/day; how many days you run is confirmed by email before anything starts. Want me to note daily advertisements as what you need?';
@@ -10003,7 +9809,7 @@
             return 'For social media: your accounts get created and set up (Instagram, Facebook, TikTok, Threads, X, YouTube, LinkedIn, Google) and posting runs 3–4 times a week for a month — that\u2019s the $850/mo Digital plan. There\u2019s also a set of 5 social posts for $175 — and if your business needs customers every day, daily advertisements are available too at $75/day including Google: a fresh ad every day on Google + social. Want me to note social media as what you need?';
           }
           if (/(website|site|web page|online)/.test(t)) {
-            return 'For websites, you\u2019ve got options:\n• $125 one-page website deal (through Jan 1, 2027) — one clean page with who you are, what you do, and how to reach you\n• Package tiers — Basic $750 · Intermediate $1,565 · Expert $2,189\n• Full Website Package — $2,100: audit, rebrand, custom multi-page site, forms, social links, and a launch month of posting\nWhich sounds closest to what you need?';
+            return 'For websites, you\u2019ve got options:\n• One-page website deal (through Jan 1, 2027) — one clean page with who you are, what you do, and how to reach you\n• Package tiers — Basic $750 · Intermediate $1,565 · Expert $2,189\n• Full Website Package — $2,100: audit, rebrand, custom multi-page site, forms, social links, and a launch month of posting\nWhich sounds closest to what you need?';
           }
           if (/(plan|monthly|admin|month)/.test(t)) {
             return 'Monthly plans (Special Promotion through Jan 1, 2027):\n• Admin — $550 for 1 month, with 3-month, 6-month, and yearly terms saving more\n• Digital / Social — $850 for 1 month, same longer-term savings\nYour exact plan and start date get confirmed by email before anything begins.';
